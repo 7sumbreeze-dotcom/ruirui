@@ -317,6 +317,7 @@ img.px{width:var(--z);height:var(--z);flex:none;image-rendering:pixelated}.row.o
 .card.lkd>span>*{filter:grayscale(1) opacity(.5)}.card.lkd b{color:#a58796}.pm.lo1{background:#fffaf0;box-shadow:0 0 0 2px #e9c98f;padding:2px;width:22px;height:22px;display:grid;place-items:center}
 
 .tm.f4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gsay{margin:8px 0 0;font-size:var(--f16,16px);line-height:1.5;color:var(--r)}
 </style>
 </head>
 <body>
@@ -5661,16 +5662,23 @@ const BG = { cur: '', want: '', buf: {}, pos: {}, el: null, node: null, t: 0, k:
 const bgOff = (s = 1.4) => { const n = BG.node; clearTimeout(BG.t); if (n) { const t = ac.currentTime; BG.pos[BG.cur] = (n.off + t - n.at) % n.len; n.g.gain.cancelScheduledValues(t); n.g.gain.setValueAtTime(n.g.gain.value, t); n.g.gain.linearRampToValueAtTime(0, t + s); n.src.stop(t + s + .05); } if (BG.el) { BG.el.pause(); BG.el = null; } BG.node = null; BG.cur = ''; BG.k++; };
 const bgBuf = async n => { if (BG.buf[n]) return BG.buf[n]; const raw = window.BGMDATA?.[n] ? Uint8Array.from(atob(BGMDATA[n]), c => c.charCodeAt(0)).buffer : await fetch(`bgm/${n}.mp3`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }); let c = ac; try { c = new OfflineAudioContext(2, 1, 32000); } catch (e) {} const b = await new Promise((r, j) => { const p = c.decodeAudioData(raw, r, j); p?.catch?.(j); }); for (const k of Object.keys(BG.buf)) if (k !== BG.cur && Object.keys(BG.buf).length > 1) delete BG.buf[k]; return BG.buf[n] = b; };
 async function bgOn(n) {
-  if (store.bgm === false || document.hidden || !au() || n === BG.cur) return; bgOff(); const k = BG.k; BG.cur = n;
+  if (store.bgm === false || document.hidden || !au() || n === BG.cur) return; bgOff(2.4); const k = BG.k; BG.cur = n; BG.on = performance.now();
   try { if (location.protocol === 'file:' && !window.BGMDATA) throw 0; const b = await bgBuf(n); if (k !== BG.k) return; const src = ac.createBufferSource(), v = ac.createGain(), t = ac.currentTime + .05, off = BG.pos[n] || 0; src.buffer = b; src.loop = true; v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(BVOL, t + 2.6); src.connect(v).connect(mix()); src.start(t, off); BG.node = { src, g: v, at: t, off, len: b.duration }; }
   catch (e) { if (k !== BG.k) return; const a = BG.el = new Audio(`bgm/${n}.mp3`); a.loop = true; a.volume = 1; a.play().catch(() => {}); } // 直接双击打开、或者取不到文件的时候
 }
-const bgm = n => { if (n === BG.want && (BG.cur === n || BG.t)) return; BG.want = n; clearTimeout(BG.t); BG.t = setTimeout(() => { BG.t = 0; bgOn(n); }, BG.cur ? 700 : 60); };
+/* 不跟着每个小场景换：平常的一首至少放两分半，到下一段剧情再换；考核、演出、生日马上换，至少放四十秒 */
+const BIGM = /stage|party|theme/, HOLD = 150, HOLDB = 40;
+const bgm = n => {
+  if (n === BG.want && (BG.cur === n || BG.t)) return; const go = ms => { BG.want = n; clearTimeout(BG.t); BG.t = setTimeout(() => { BG.t = 0; bgOn(n); }, ms); };
+  if (!BG.cur || n === BG.cur) return go(60); if (BIGM.test(n) || BG.cur === 'theme') return go(700);
+  const left = (BIGM.test(BG.cur) ? HOLDB : HOLD) - (performance.now() - BG.on) / 1000; if (left <= 0) return go(700);
+  if (BIGM.test(BG.cur)) return go(left * 1000); clearTimeout(BG.t); BG.t = 0; BG.want = BG.cur; // 还没放够，接着放这首
+};
 // 手机上要等手指抬起来才准出声，所以按下、抬起、点击都试一次
 let woke = 0; const wake = () => { if (!au()) return; if (!woke) sess(); if (ac.state !== 'running' || !woke) { try { const q = ac.createBufferSource(); q.buffer = ac.createBuffer(1, 1, 22050); q.connect(ac.destination); q.start(0); } catch (e) {} } woke = 1; if (BG.el?.paused) BG.el.play().catch(() => {}); if (BG.want && !BG.cur) bgOn(BG.want); };
 for (const e of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, wake, { capture: true, passive: true });
 document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) { BG.el?.pause(); ac.suspend(); } else { ac.resume(); BG.el?.play().catch(() => {}); if (BG.want && !BG.cur) bgOn(BG.want); } });
-const TUNE = { les: 'practice', reh: 'practice', cram: 'practice', sign: 'practice', duos: 'practice', inst: 'practice', biz: 'day', go: 'out', sport: 'out', exs: 'stage', exgo: 'stage', exres: 'stage', exair: 'stage', pre: 'stage', all: 'stage', stage: 'stage', backst: 'stage', showres: 'stage', bday: 'party', xmas: 'party', anni: 'party', gala: 'party', heart: 'night', chat: 'night', end: 'night' };
+const TUNE = { les: 'practice', reh: 'practice', cram: 'practice', sign: 'practice', duos: 'practice', inst: 'practice', biz: 'day', go: 'out', sport: 'out', exs: 'stage', exgo: 'stage', exres: 'stage', all: 'stage', stage: 'stage', backst: 'stage', showres: 'stage', bday: 'party', xmas: 'party', anni: 'party', gala: 'party', heart: 'night', chat: 'night', end: 'night' };
 
 /* ---------- 界面零件 ---------- */
 Object.assign(IC, { shoe: 'r3546 r38a3 w2bc2 w7721 w9821 pd911', film2: 'k25c9 w2 5 c2 k4 5 22 k8 5 22 kc 5 2 2 r6 8 43', gtr: 'o4a84 o5754 T7722 T7116 y6 a 21 T5 0 5 1', pno: 'k24c9 w3873 k4821 k7821 ka821 r3 5 a1', drum: 'r3785 f3582 y1351 ya351 wa911 w3a81', star: 'y7 1 22 y6 3 42 y1 5e2 y3 7a3 y4 a83 y3 c33 ya c 33', gear: 's613d s16d3 s3399 k6633', bed: 'T1 4 2 a T2 a c2 Tc a 2 4 b4 6 a 4 w4 4 43', cam: 'k25c8 s5 3 5 2 w6 7 5 5 b7 8 3 3 rb6 1 1' });
@@ -5688,7 +5696,11 @@ let fxT = 0; const pop = L => { if (!L.length) return; L.some(q => q[1] < 0) ? d
 const rel = x => S.pair['瑞' + x], cold = x => rel(x).t >= 30, colds = () => MATES.filter(cold), seen = id => S.seen.includes(id), mark = id => { if (!seen(id)) S.seen.push(id); }, best = () => [...MATES].sort((p, q) => rel(q).a - rel(q).t - rel(p).a + rel(p).t);
 /* 熟到什么程度。越往后越慢；没一起经过点事，停在前面上不去；第一年到“玩得好”，第二年到“好朋友”，第三年到“很好的朋友” */
 const LV = [0, 20, 50, 90, 150, 230, 330, 450], LVN = ['刚认识', '说得上话', '挺熟的', '玩得好', '好朋友', '很好的朋友', '最好的朋友之一', '跟家里人一样'], lvOf = x => LV.findLastIndex(v => rel(x).a >= v);
-const topA = x => !seen('n' + x) ? 89 : !Y2() || !seen('N' + x) ? 149 : !Y3() || !seen('M' + x) ? 229 : 329;
+/* 亲密的关口：到 89、149、229 要先有一段两个人的专属剧情；每年也有个顶。gateOf 说现在是哪种 */
+const GATES = [['n', 89, 70, () => true], ['N', 149, 132, () => S.m > 13], ['M', 229, 208, () => Y3()]];
+const gateOf = x => { for (const [k, top, from, on] of GATES) if (!seen(k + x)) return { k, top, from, wait: on() }; return { top: 329 }; }, topA = x => gateOf(x).top;
+const dueOf = full => MATES.filter(x => { const g = gateOf(x); return g.wait && !cold(x) && rel(x).a >= (full ? g.top : g.from); }).sort((a, b) => rel(b).a - rel(a).a);
+const gateSay = x => { const g = gateOf(x), a = rel(x).a; return a < (g.from ?? g.top) ? '' : !g.k ? '最高了' : !g.wait ? a >= g.top ? '明年再涨' : '' : cold(x) ? '先和好才能涨' : a >= g.top ? '看完专属剧情再涨' : '快有专属剧情了'; };
 /* 随机挑一条，挑过的先不挑 */
 const nk = t => typeof t === 'string' ? t : JSON.stringify(t).slice(0, 40), nw = (key, L) => { const u = S.used[key] ||= []; let ok = L.filter(t => !u.includes(nk(t))); if (!ok.length) { u.splice(0, Math.ceil(u.length / 2)); ok = L.filter(t => !u.includes(nk(t))); if (!ok.length) ok = L; } const t = any(ok); u.push(nk(t)); return t; };
 const need = n => {
@@ -5715,7 +5727,7 @@ function apply(str = '', raw) { // 返回要给玩家看的变化。剧情里的
     if ((m = tk.match(/^([^\x00-\x7f])([^\x00-\x7f]?)([+!]?)(-?\d+)$/))) {
       const two = m[2], p = two ? pk(m[1], m[2]) : '瑞' + m[1], r = S.pair[p]; let v = +m[4]; const N = PETS[m[1]] && nm(m[1]); if (!r) continue;
       if (m[3] === '!') { const was = r.t; r.t = clamp(r.t + v, 0, 100); if (!two && v >= 8) { const k = Math.min(r.a, Math.round(v / 4)); r.a -= k; if (k) out.push([`${N} 亲密 −${k}`, -1]); } if (v >= 14) r.h += 4; if (!two) { if (was < 30 && r.t >= 30) { S.age = 0; out.push([`和${N}冷战了`, -1]); } else if (was >= 30 && r.t < 30) { r.h += 14; r.was = 1; out.push([`和${N}和好了`, 1]); } else if (r.t !== was) out.push([v > 0 ? `和${N}有点别扭` : `和${N}缓和了`, -v]); } }
-      else { if (two) r.a = clamp(r.a + v, 0, 100); else { if (v > 0) v = Math.max(1, Math.round(v * (r.a < 50 ? 1 : r.a < 90 ? .65 : .4))); const was = lvOf(m[1]); r.a = clamp(r.a + v, 0, Math.max(r.a, topA(m[1]))); if (lvOf(m[1]) > was) out.push([`和${N}：${LVN[lvOf(m[1])]}`, 1]); } r.h += v > 0 ? v * .3 : 0; if (!two) out.push([`${N} 亲密 ${v > 0 ? '+' + v : '−' + -v}`, v]); }
+      else { if (two) r.a = clamp(r.a + v, 0, 100); else { if (v > 0) v = Math.max(1, Math.round(v * (r.a < 50 ? 1 : r.a < 90 ? .65 : .4))); const was = lvOf(m[1]), a0 = r.a, want = v, g = gateOf(m[1]); r.a = clamp(r.a + v, 0, Math.max(r.a, g.top)); v = Math.round(r.a - a0); if (want > v && want > 0) { if (g.k) r.k = Math.min(24, (r.k || 0) + want - v); if (!v) out.push([`${N} 亲密 ${!g.k ? '已经最高' : g.wait ? '等专属剧情' : '今年满了'}`, 0]); } if (lvOf(m[1]) > was) out.push([`和${N}：${LVN[lvOf(m[1])]}`, 1]); } r.h += v > 0 ? v * .3 : 0; if (!two && v) out.push([`${N} 亲密 ${v > 0 ? '+' + v : '−' + -v}`, v]); }
     }
   }
   hud(); return out;
@@ -5739,7 +5751,7 @@ const clear = () => { ui.innerHTML = ''; lastP = ''; talk = null; tapFn = optFn 
 /* 演一段：l 台词，o 选项 [说法, 反应, 效果, 条件]，z 选完都会说的 */
 async function play(x, { vars = {}, title = '', map = s => s, quiet, crowd, pose, eff = s => s, mom, stay, prop = '' } = {}) {
   const L = a => (a || []).map(s => map(sub(s, vars))), list = (x.o || []).filter(o => !o[3] || need(o[3])), all = [...L(x.l), ...list.flatMap(o => L(o[1])), ...L(x.z)].map(line).filter(y => y.w && !y.at).map(y => y.w);
-  if (!stay) setSc(x.bg || 'room', [...new Set(['瑞', ...(x.cast || x.w || ''), ...all])].filter(i => PETS[i]).slice(0, 8), { quiet, crowd, pose }); PROP = prop; tag(title); bgm(L(x.l).some(s => /^瑞哭\|/.test(s)) ? 'sad' : BG.base || 'day');
+  if (!stay) setSc(x.bg || 'room', [...new Set(['瑞', ...(x.cast || x.w || ''), ...all])].filter(i => PETS[i]).slice(0, 8), { quiet, crowd, pose }); PROP = prop; tag(title); bgm(BG.base || 'day');
   const run = async a => { for (const s of a) { box(line(s)); await tap(); } }, l = L(x.l);
   if (!list.length) await run(l); else {
     await run(l.slice(0, -1)); box(line(l.at(-1)), list.map(o => sub(o[0], vars))); const k = await choose(), o = list[k], act = /^（.*）$/.test(o[0]), out = apply(eff(sub(o[2] || '', vars)));
@@ -5858,6 +5870,8 @@ const learn = (k, mul) => `${k}+${Math.max(1, Math.round(gainOf(k, mul)))} ${SID
 const dayOf = (key, q) => { if (key === '声乐' && hush()) return nw('养' + q, HUSHDAY[q]); const L = q === 'ok' && Y2() && odds(.7) && DAY[key].ok2; return L ? nw(key + 'ok2', L) : nw(key + q, DAY[key][q]); };
 const meet = async (act, bg, title, p = .85) => { const M = MEET.filter(s => fit2(s) && s.act === act && !seen(s.id) && need(s.need) && (!s.inst || s.inst.includes(S.inst)) && ![...s.w].some(cold)); if (M.length && S.meets < 3 && odds(S.meets ? p * .6 : p)) { const T = M.filter(s => s.need?.startsWith('mo:')), s = T.length && odds(.6) ? any(T) : any(pref(M)); S.meets++; mark(s.id); for (const y of s.w) S.far[y] = S.m; NEAR = 1; await play({ bg, ...s }, { title }); } };
 const wk = w => `${ym(S.m)[1]}月${['上', '中', '下'][w + (S.m ? 0 : 1)]}旬`;
+/* 两个人的专属剧情：看完关口就开了，等的时候攒下的亲密一起补上 */
+const bondUp = async x => { const { k } = gateOf(x), r = rel(x), left = r.k || 0; mark(k + x); r.k = 0; S.far[x] = S.m; await play({ w: x, ...{ n: CLOSE, N: CLOSEB, M: CLOSE3 }[k][x] }); if (left) { const a = r.a; r.a = Math.min(a + left, topA(x)); if (Math.round(r.a - a) > 0) pop([[`${nm(x)} 亲密 +${Math.round(r.a - a)}`, 1]]); } };
 const STEP = {
   async title() {
     const [y, m] = ym(S.m), t = { 0: '新来的八个人', 2: '选一样乐器', 4: '儿童节', 7: '中秋', 10: '圣诞', 13: '植树节', 19: '中秋', 22: '圣诞', ...BIGS }[S.m];
@@ -5959,11 +5973,13 @@ const STEP = {
   },
   dove: x => play({ w: x, ...DOVE[x] }),
   async inc(p) {
-    if (S.grie >= 60) return play(nw('委屈', BURSTS), { mom: true }); const c = colds()[0]; if (c) { if (!seen('d' + c)) { mark('d' + c); return play({ w: c, ...COLD[c] }); } if (S.age >= 2) return thaw(c); } if (!odds(p)) return;
-    const ok = MATES.filter(x => !cold(x)), pool = [], put = (w, f) => pool.push([w, f]);
+    const full = dueOf(1); if (full.length) { for (const x of full.slice(0, 2)) await bondUp(x); return; } // 已经卡住的，这次一定来
+    if (S.grie >= 60) return play(nw('委屈', BURSTS), { mom: true }); const c = colds()[0]; if (c) { if (!seen('d' + c)) { mark('d' + c); return play({ w: c, ...COLD[c] }); } if (S.age >= 2) return thaw(c); }
+    { const x = dueOf()[0]; if (x) return bondUp(x); } // 快到关口的先安排，不靠运气
+    const ok = MATES.filter(x => !cold(x)); if (!odds(p)) return; const pool = [], put = (w, f) => pool.push([w, f]);
     const F = pref(MATES.flatMap(x => FIGHT[x].map((s, i) => ({ x, s, id: 'f' + x + i }))).filter(o => fit2(o) && !seen(o.id) && !cold(o.x))), nf = S.seen.filter(x => x[0] === 'f').length;
     if (!c && F.length && nf < S.m * .6) put(4.5, () => { const Q = F.filter(o => o.x === '桂'), o = Q.length && odds(.25) ? Q[0] : F.sort((a, b) => rel(b.x).t + rd(0, 20) - rel(a.x).t - rd(0, 20))[0]; mark(o.id); return play({ w: o.x, ...o.s }); });
-    for (const x of ok) { if (rel(x).a >= 42 && !seen('n' + x)) put(3, () => { mark('n' + x); S.far[x] = S.m; return play({ w: x, ...CLOSE[x] }); }); if (S.m > 13 && rel(x).a >= 122 && seen('n' + x) && !seen('N' + x)) put(5, () => { mark('N' + x); S.far[x] = S.m; return play({ w: x, ...CLOSEB[x] }); }); if (Y3() && rel(x).a >= 196 && seen('N' + x) && !seen('M' + x)) put(5, () => { mark('M' + x); S.far[x] = S.m; return play({ w: x, ...CLOSE3[x] }); }); if (rel(x).a >= 24 && S.m - S.far[x] >= 3 && !seen('l' + x)) put(3.5, () => { mark('l' + x); S.far[x] = S.m; return play({ w: x, ...LEFT[x] }); }); }
+    for (const x of ok) { const g = gateOf(x); if (g.wait && rel(x).a >= { n: 42, N: 122, M: 196 }[g.k]) put(4, () => bondUp(x)); if (rel(x).a >= 24 && S.m - S.far[x] >= 3 && !seen('l' + x)) put(3.5, () => { mark('l' + x); S.far[x] = S.m; return play({ w: x, ...LEFT[x] }); }); }
     const near = ok.filter(x => rel(x).a >= 28); if (near.length > 1 && !(S.m - S.seat < 4)) put(2, () => {
       const [x, y] = mixUp(near), X = nw('座' + x, SEATS[x]), Z = nw('座' + y, SEATS[y]); S.seat = S.m; return play({ bg: 'street', w: x + y, l: [sub(nw('座位', SEATAT), { A: nm(x), B: nm(y) }), `${x}|${X[0]}`, `${y}|${Z[0]}`], o: [[`坐${nm(x)}旁边`, [`${y}|${Z[1]}`], `${x}+5 ${y}!8`], [`坐${nm(y)}旁边`, [`${x}|${X[1]}`], `${y}+5 ${x}!8`], ['你们俩坐嘛，我坐前面去', [`${x}|啊？`, nw('让座', SITEND)], `${pk(x, y)}+5 mood+4 fun+1`]] }); });
     const H = HAPPEN.filter(s => fit2(s) && !seen(s.id) && need(s.need) && ![...s.w].some(cold)); if (H.length) put(3, () => { const T = H.filter(s => s.need?.startsWith('mo:')), s = T.length && odds(.6) ? any(T) : any(pref(H)); mark(s.id); return play(s); });
@@ -6501,7 +6517,7 @@ const V = {
   朋友() {
     const me = cw === '瑞', v = me ? FIVE.map(k => S[k]) : S.mate[cw], mx = Math.max(100, ...FIVE.map(k => S[k]), ...MATES.flatMap(x => S.mate[x])), r = !me && rel(cw), lv = r && lvOf(cw), t = ['say', 'nice', 'fun'].sort((a, b) => S[b] - S[a])[0];
     const bars = cs === null ? `${SKILL.map((s, i) => `<button class="sk" id="k${i}" data-sk="${i}"><b>${ski(s)}${s}</b><u><i style="width:${v[i] / mx * 100}%;background-color:${SC[FIVE[i]]}"></i></u><em>${Math.round(v[i])}</em></button>`).join('')}${me && S.inst ? bar(S.inst, S.ins, SC.ins, mx) : ''}${me ? bar('编曲', S.cr, SC.cr, mx) : ''}` : `<button class="bt w" id="sb">返回</button><h3 class="rkh">${SKILL[cs]}</h3>${PIDS.map(x => [x, x === '瑞' ? S[FIVE[cs]] : S.mate[x][cs]]).sort((a, b) => b[1] - a[1]).map(([x, n]) => `<div class="rk ${x === cw ? 'on' : ''}">${P(x)}<u><i style="width:${n / mx * 100}%;background-color:${COL[x]}"></i></u><em>${Math.round(n)}</em></div>`).join('')}`;
-    const note = me ? `<p>口碑 ${Math.round(S.rep)}${S[t] > 2 ? `，越来越${PERS[t]}了` : ''}${S.grie > 35 ? '，好像攒了点委屈' : ''}</p>${S.songs.length ? `<p>写过${S.songs.map(n => `《${esc(n)}》`).join('')}</p>` : ''}${S.pet ? `<p>${esc(S.pet.name)}，${S.pet.kind}</p>` : ''}<p>家里有只猫，叫张建国</p>${S.bottles.length ? `<p>桌上的瓶子：${S.bottles.join('、')}</p>` : ''}` : `<p class="rl"><b>${cold(cw) ? '冷战中' : r.t >= 10 ? '有点别扭' : LVN[lv]}</b><em>${Math.round(r.a)}${LV[lv + 1] ? ` / ${LV[lv + 1]}` : ''}</em><u><i style="width:${Math.max(3, clamp((r.a - LV[lv]) / ((LV[lv + 1] || 600) - LV[lv]) * 100, 0, 100))}%"></i></u><span class="lvs">${LV.map((_, i) => `<i class="${i <= lv ? 'on' : ''}"></i>`).join('')}</span></p><div class="talks one"><p>${P('瑞')}<q>${(L => L[(S.m + cw.charCodeAt(0)) % L.length])(cold(cw) ? PEOPLE[cw][3] : lv > 4 ? PEOPLE4[cw] : lv > 3 ? PEOPLEC[cw] : lv > 2 ? PEOPLE2[cw] : PEOPLE[cw][lv])}</q></p></div>`;
+    const note = me ? `<p>口碑 ${Math.round(S.rep)}${S[t] > 2 ? `，越来越${PERS[t]}了` : ''}${S.grie > 35 ? '，好像攒了点委屈' : ''}</p>${S.songs.length ? `<p>写过${S.songs.map(n => `《${esc(n)}》`).join('')}</p>` : ''}${S.pet ? `<p>${esc(S.pet.name)}，${S.pet.kind}</p>` : ''}<p>家里有只猫，叫张建国</p>${S.bottles.length ? `<p>桌上的瓶子：${S.bottles.join('、')}</p>` : ''}` : `<p class="rl"><b>${cold(cw) ? '冷战中' : r.t >= 10 ? '有点别扭' : LVN[lv]}</b><em>${Math.round(r.a)}${LV[lv + 1] ? ` / ${LV[lv + 1]}` : ''}</em><u><i style="width:${Math.max(3, clamp((r.a - LV[lv]) / ((LV[lv + 1] || 600) - LV[lv]) * 100, 0, 100))}%"></i></u><span class="lvs">${LV.map((_, i) => `<i class="${i <= lv ? 'on' : ''}"></i>`).join('')}</span></p>${gateSay(cw) ? `<p class="gsay">${gateSay(cw)}</p>` : ''}<div class="talks one"><p>${P('瑞')}<q>${(L => L[(S.m + cw.charCodeAt(0)) % L.length])(cold(cw) ? PEOPLE[cw][3] : lv > 4 ? PEOPLE4[cw] : lv > 3 ? PEOPLEC[cw] : lv > 2 ? PEOPLE2[cw] : PEOPLE[cw][lv])}</q></p></div>`;
     return panel(nm(cw), `<div class="two"><div><button class="big" id="big" style="background-color:${BGC[cw]}" aria-label="换个动作">${P(cw, POSES[cp])}</button><div class="note">${note}</div></div><div>${bars}</div></div><div class="pals eight">${PIDS.map(x => `<button id="c${x}" data-c="${x}" class="${x === cw ? 'on' : ''}">${P(x, { ex: x !== '瑞' && cold(x) ? '气' : '' })}<b>${nm(x)}</b></button>`).join('')}</div>`);
   },
   快进: () => { const b = nextBig(); return panel('快进', `<div class="hero">${P('瑞', { pose: 'walk', ex: '笑' })}</div><p class="gain ffto">${b === S.m ? '' : `${ym(b)[1]}月　`}${BIGS[b]}</p>`, '<button class="bt w" id="ffx">再想想</button><button class="bt r" id="ffy">快进到这天</button>', 'low'); },
