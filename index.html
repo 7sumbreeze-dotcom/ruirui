@@ -7009,17 +7009,17 @@ Object.assign(SCENES, {
     lit: () => lit('eaves', K => { K.L(70, 62, 90, '#ffc890', .34); K.L(430, 62, 90, '#ffc890', .34); vig(K, '#2a2c4a', .38); }), cast: [], live(K, t) { K.g.globalAlpha = .55; for (let i = 0; i < 70; i++) { const u = (t * 1.7 + rnd(i) * 9) % 1; K.R(rnd(i + 4) * 256 - u * 6, 20 + u * 120, .8, 6, '#e4f0fa'); } K.g.globalAlpha = 1; for (let i = 0; i < 16; i++) { const u = (t * .9 + rnd(i + 30)) % 1; K.R(i * 16 + 6, 21 + u * u * 100, 1.4, 2.6, '#d8ecfa'); } for (let i = 0; i < 10; i++) { const u = (t * 1.2 + rnd(i)) % 1; K.g.globalAlpha = 1 - u; K.E(rnd(i + 50) * 240 + 8, 100 + rnd(i + 60) * 60, 1 + u * 4, .4 + u, '#e4f2fc'); } K.g.globalAlpha = 1; },
   },
 });
-/* 莉莉安：银灰色的小虎斑，额头上有竖纹，琥珀色的眼睛，胸口是白的，尾巴一圈一圈。比国咪小很多 */
+/* 莉莉安：银灰色的小虎斑，圆脸大眼睛，额头上有竖纹，琥珀色的眼睛，胸口是白的，尾巴一圈一圈。比国咪小很多 */
 const LIL = {}; globalThis.lili = (b = 0, w = 0) => LIL[[b, w]] ||= (() => {
-  const c = mk(28, 30), g = c.getContext('2d'), R = (x, y, w, h, k) => { g.fillStyle = k; g.fillRect(x, y, w, h); }, E = (cx, cy, rx, ry, k) => { for (let j = -ry; j < ry; j++) { const v = Math.round(rx * Math.sqrt(1 - ((j + .5) / ry) ** 2)); R(cx - v, cy + j, v * 2, 1, k); } }, L = '#d6d2cf', M = '#b3adad', D = '#6f6a72', W = '#fbf8f3', N = '#e4dfda';
-  E(11, 22, 7, 7, M); for (const [x, y] of [[4, 19], [5, 22], [4, 25]]) R(x, y, 4, 1, D); E(15, 21, 5, 5, W); R(11, 21, 3, 7, L); R(16, 21, 3, 7, L); for (const x of [11, 16]) { R(x, 22, 3, 1, D); R(x, 24, 3, 1, D); R(x, 27, 3, 1, W); } R(14, 22, 2, 5, N);
-  R(5, 26, 6, 3, M); R(9, 27, 13, 2, M); R(20, 26 - w, 4, 3, M); for (const x of [6, 10, 14, 18]) R(x, 26 + (x > 8 ? 1 : 0), 2, x > 8 ? 2 : 3, D); R(22, 25 - w, 3, 3, D);
-  for (const d of [0, 1]) { const T = (x, y, w, k) => R(d ? 28 - x - w : x, y, w, 1, k); for (let i = 0; i < 8; i++) T(4, 1 + i, 2 + (i * .9 | 0), L); for (let i = 3; i < 7; i++) T(5, 1 + i, i * .8 | 0, '#eab4ac'); }
-  E(14, 12, 10, 7, L); E(14, 15, 7, 4, W); E(14, 8, 7, 3, M); R(13, 8, 2, 5, M); for (const x of [10, 12, 15, 17]) R(x, 5, 1, x === 10 || x === 17 ? 3 : 4, D); R(11, 8, 1, 2, D); R(16, 8, 1, 2, D); R(4, 11, 3, 1, D); R(21, 11, 3, 1, D); R(5, 14, 2, 1, M); R(21, 14, 2, 1, M);
-  for (const x of [7, 17]) if (b) R(x, 13, 4, 1, '#4a4250'); else { R(x, 10, 4, 5, '#4a4250'); R(x, 11, 4, 3, '#d99a3e'); R(x + 1, 11, 2, 3, '#2a2430'); R(x + 1, 11, 1, 1, '#fff'); }
-  R(13, 14, 2, 1, '#b8685e'); R(12, 15, 1, 1, '#9a8288'); R(15, 15, 1, 1, '#9a8288'); R(13, 16, 2, 1, '#9a8288');
-  const im = g.getImageData(0, 0, 28, 30), u = new Uint32Array(im.data.buffer), on = u.map(v => v ? 1 : 0); for (let y = 0; y < 30; y++) for (let x = 0; x < 28; x++) { const i = y * 28 + x; if (!on[i] && (x && on[i - 1] || x < 27 && on[i + 1] || on[i - 28] || on[i + 28])) u[i] = 0xff5e4a56; } g.putImageData(im, 0, 0);
-  g.fillStyle = '#fff'; for (const [x, y] of [[2, 14], [3, 16], [23, 14], [22, 16]]) g.fillRect(x, y, 3, 1); return c;
+  const c = mk(28, 30), g = c.getContext('2d'), R = (x, y, w, h, k) => { g.fillStyle = k; g.fillRect(x, y, w, h); }, E = (cx, cy, rx, ry, k) => { for (let j = -ry; j < ry; j++) { const v = Math.round(rx * Math.sqrt(1 - ((j + .5) / ry) ** 2)); R(cx - v, cy + j, v * 2, 1, k); } }, M2 = (x, y, w, h, k) => { R(x, y, w, h, k); R(28 - x - w, y, w, h, k); }, L = '#dedad8', M = '#c3bebe', D = '#8d8790', W = '#fffcf8';
+  const T = w ? 1 : 0; R(20, 25, 4, 3, M); R(22 + T, 20, 3, 6, M); R(21 + T * 2, 18, 3, 3, M); R(20, 25, 1, 3, D); R(22 + T, 23, 3, 1, D); R(22 + T, 21, 3, 1, D); R(21 + T * 2, 18, 3, 1, D);
+  E(14, 24, 7, 5, L); R(8, 25, 12, 4, L); R(7, 23, 2, 1, D); R(7, 25, 2, 1, D); R(19, 23, 2, 1, D); R(19, 25, 2, 1, D); E(14, 23, 4, 5, W); M2(9, 25, 3, 3, L); M2(9, 25, 3, 1, D); M2(9, 28, 4, 1, W); R(13, 28, 2, 1, '#ece4de');
+  for (let i = 0; i < 6; i++) { M2(4, 2 + i, 2 + i, 1, L); if (i > 1) M2(5, 2 + i, i - 1, 1, '#f5bfc0'); }
+  E(14, 12, 12, 8, L); E(14, 7, 8, 3, M); M2(11, 5, 1, 4, D); R(13, 5, 2, 3, D); M2(8, 6, 1, 2, D); E(14, 17, 7, 3, W); R(13, 11, 2, 4, W); M2(2, 10, 2, 1, D); M2(2, 12, 2, 1, D);
+  if (b) { M2(5, 13, 1, 1, '#4a4250'); M2(6, 14, 3, 1, '#4a4250'); M2(9, 13, 1, 1, '#4a4250'); }
+  else for (const x of [5, 18]) { const K = '#3a2b31', A = '#f0b655'; R(x + 1, 10, 3, 1, K); R(x, 11, 5, 4, A); R(x + 1, 11, 3, 4, K); R(x + 1, 15, 3, 1, '#f9d58c'); R(x + 1, 11, 2, 2, '#fff'); R(x + 3, 14, 1, 1, '#d9b08a'); }
+  M2(3, 16, 3, 2, '#f9c9c6'); R(13, 15, 2, 1, '#ee9599'); M2(12, 16, 1, 1, '#a88a92'); R(13, 17, 2, 1, '#a88a92');
+  const im = g.getImageData(0, 0, 28, 30), u = new Uint32Array(im.data.buffer), on = u.map(v => v ? 1 : 0); for (let y = 0; y < 30; y++) for (let x = 0; x < 28; x++) { const i = y * 28 + x; if (!on[i] && (x && on[i - 1] || x < 27 && on[i + 1] || on[i - 28] || on[i + 28])) u[i] = 0xff6e5a66; } g.putImageData(im, 0, 0); return c;
 })();
 /* 拍照用的东西：相机、花、伞、盖在脸上的帽子、羽毛球拍 */
 Object.assign(WEAR, {
@@ -7200,10 +7200,10 @@ const ACT5 = {
   who52: [
     { l: ["#六月最后一天晚上，练习室已经关灯了，瑞瑞下楼拿水杯，看到里面还有人", "#是{X}"] }],
   stay53: [
-    { l: ["瑞|妈咪，再过十天就是第二次舞台了，我自己的也还没有练完"], o: [
-      ["这几天我陪你练", ["#瑞瑞把自己的歌放到早上练，晚上都留下来陪{X}", "{x}|你自己的怎么办", "瑞|我早上练过了呀，你先管你自己的"], "mood+7 {x}+6"],
-      ["我陪你待一会儿，再回去练我的", ["#瑞瑞陪{X}坐了半个小时，两个人说了一会儿话，{X}说好多了，让他快去练"], "mood+7 {x}+6"],
-      ["我去叫老师和大家来帮忙", ["#第二天，大家都知道了，吃饭的时候围着{X}出主意，老师也过来帮他想办法"], "mood+7 {x}+6"]] }],
+    { l: ["瑞|妈咪，我想多陪陪{X}，可是还有十天就是第二次舞台，我自己的也没练完"], o: [
+      ["那这几天你多陪他练", ["#瑞瑞把自己的歌放到早上练，晚上都留下来陪{X}", "{x}|你自己的怎么办", "瑞|我早上练过了呀，你先管你自己的"], "mood+7 {x}+6"],
+      ["陪他待一会儿，再回去练你的", ["#瑞瑞陪{X}坐了半个小时，两个人说了一会儿话，{X}说好多了，让他快去练"], "mood+7 {x}+6"],
+      ["叫老师和大家一起帮他想办法", ["#第二天，大家都知道了，吃饭的时候围着{X}出主意，老师也过来帮他想办法"], "mood+7 {x}+6"]] }],
   pick53: [
     { l: ["瑞|妈咪，第二次的舞台我有三首歌都想唱，你帮我选嘛"], o: [
       ["《言不由衷》", ["瑞笑|我也最想唱这个！这首歌我一直好喜欢"], "mood+7"],
@@ -7272,7 +7272,7 @@ const ACT5 = {
       ["去录那个唱歌节目", ["师|好，八月底录，就你一个人去，歌你自己定"], "mood+7"],
       ["去国外上三个星期的音乐课", ["师|公演一结束就走，回来刚好赶上九月拍团综"], "mood+7"],
       ["在公演上加一个乐队的节目", ["师|那你自己去问他们，这个月要多练一样了", "瑞|陈奕恒肯定会答应的！"], "mood+7"],
-      ["都不去，我想在家歇一歇", ["师|也好，你今年确实没怎么休息过。公演完给你放假"], "mood+7"]] }],
+      ["都不去，在家歇一歇吧", ["师|也好，你今年确实没怎么休息过。公演完给你放假"], "mood+7"]] }],
   duo54: [
     { l: ["瑞|妈咪，双人舞台我想找谁呢，他们都在练习室里"] }],
   prac54: [
@@ -7559,8 +7559,8 @@ const ACT5 = {
       ["今天开心吗", ["瑞笑|好开心好开心！你也早点睡哦"], "mood+7"]] }],
   later56: [
     { l: ["#过了几天，瑞瑞一个人坐在宿舍外面的台阶上，给妈咪发消息", "瑞|妈咪，老师昨天说，明年要认真想以后的事了。你说，我以后想做什么呢"], o: [
-      ["想跟大家一起唱歌", ["瑞|我也是这么想的。跟他们在一起唱歌，我就不会紧张，好像什么都能唱"], "mood+7"],
-      ["想写好多好多歌", ["瑞笑|嗯！我想让好多人都能听到，走在街上，忽然听到有人在放，我就偷偷高兴"], "mood+7"],
+      ["跟大家一起唱歌呀", ["瑞|我也是这么想的。跟他们在一起唱歌，我就不会紧张，好像什么都能唱"], "mood+7"],
+      ["写好多好多歌呀", ["瑞笑|嗯！我想让好多人都能听到，走在街上，忽然听到有人在放，我就偷偷高兴"], "mood+7"],
       ["先把每一天过好呀", ["瑞|好像也对，以后的事以后再说，今天先把歌练好"], "mood+7"]] }],
   q56: [
     { l: ["罕|函瑞哥哥的歌上热搜了", "罕|我刷了三次 三次都看到了", "桂|我妈妈也听了 她在家里循环放", "奇|我也在循环！我已经会唱了！"], o: [
@@ -7729,7 +7729,7 @@ const ACT5 = {
       ["我唱一句歌给你们听", ["奇|我们也唱！一人一句！"], "mood+7 奇+6"],
       ["大家新年都要好好的哦", ["桂|都要好好的"], "mood+7 桂+6"]] }],
   five60: [
-    { l: ["#二月十四号，八个人又回到公司，练习室里跟去年一样暗着，只有电脑的屏幕亮着", "瑞|妈咪，今天五周年了，我们要一起唱那首歌"], o: [
+    { l: ["#二月十四号，八个人又回到公司，练习室里跟去年一样暗着，只有电脑的屏幕亮着", "瑞|今天五周年了，我们来唱那首歌吧！"], o: [
       ["我准备好了", ["#七个人站成一排，瑞瑞坐在电脑前面，按下播放键"], "mood+7"],
       ["（先看看他们）", ["#左奇函站在最左边，陈浚铭在最右边，大家都看着瑞瑞，等他点头"], "mood+7"],
       ["好紧张呀", ["桂|我更紧张，我那句在最后一句"], "mood+7 桂+6"]], z: ["#一个一个唱过去，每个人唱自己写的那一句，唱到张桂源，他闭着眼睛，一个字一个字唱完了", "桂|我们是一起来的，以后也一起走", "#最后一遍，八个人一起唱，唱完练习室里安静了好一会儿", "铭|再来一遍好不好", "瑞|好呀，再来一遍"] },
@@ -8141,7 +8141,7 @@ globalThis.SET5 = {
   want54: { bg: 'vocal' }, duo54: { bg: 'room' }, prac54: { bg: 'vocal', tune: 'practice' }, watch54: { bg: 'hotel', cast: all7, t: '《我们的少年时代2》', tune: 'night' }, show54: { bg: 'back', cast: all7, mom: 1, t: '第肆象限', tune: 'stage' }, any54: { bg: 'stage' }, quad54: { bg: 'stage' }, beach54: { bg: 'sea', cast: '奇文铭', t: '青岛', tune: 'out' }, tv54: { bg: 'stage', t: '唱歌节目', quiet: 1, tune: 'stage' }, abroad54: { bg: 'vocal', t: '国外的音乐课', quiet: 1, tune: 'practice' }, band54: { bg: 'stage', cast: '罕恒铭奇', t: '乐队', tune: 'stage' }, rest54: { bg: 'home', quiet: 1 },
   go55: { bg: 'bus', cast: all7, t: '新加坡旅行', tune: 'out' }, out55: { bg: 'lion', cast: all7, t: '到新加坡了', tune: 'out' }, room55: { bg: 'hotel', t: '分房间', tune: 'night' }, keep55: { bg: 'hotel', cast: all7, t: '小守护', tune: 'night' }, morn55: { bg: 'hawker', cast: all7, t: '早饭', tune: 'out' },
   lion: { bg: 'lion', cast: all7, t: '鱼尾狮', tune: 'out' }, nzoo: { bg: 'nzoo', cast: all7, t: '夜间动物园', tune: 'night' }, beach: { bg: 'sea', cast: all7, t: '海边', tune: 'out' }, ride: { bg: 'fair', cast: all7, t: '主题乐园', tune: 'out' }, alley: { bg: 'alley', cast: all7, t: '彩色的老街', tune: 'out' }, slide: { bg: 'sea', cast: all7, t: '水上乐园', prop: '水上乐园', tune: 'out' }, grove: { bg: 'grove', cast: all7, t: '大树花园', tune: 'night' }, bazaar: { bg: 'hawker', cast: all7, t: '老市场', tune: 'out' },
-  order55: { bg: 'hawker', cast: all7, t: '点菜', tune: 'out' }, miss55: { bg: 'bus', cast: all7, t: '坐过站', tune: 'out' }, care1: { bg: 'alley', t: '小守护', tune: 'out' }, care2: { bg: 'alley', t: '小守护', tune: 'out' }, care3: { bg: 'hotel', t: '小守护', tune: 'night' }, clue55: { bg: 'hotel', quiet: 1, t: '小守护', tune: 'night' }, rain55: { bg: 'eaves', cast: all7, t: '突然下雨', tune: 'out' }, light55: { bg: 'bay', cast: all7, t: '灯光秀', tune: 'night' }, crowd55: { bg: 'hotel', cast: all7, t: '还没睡', tune: 'night' },
+  order55: { bg: 'hawker', cast: all7, t: '点菜', tune: 'out' }, miss55: { bg: 'bus', cast: all7, t: '坐过站', tune: 'out' }, care1: { mom: 1, bg: 'alley', t: '小守护', tune: 'out' }, care2: { bg: 'alley', t: '小守护', tune: 'out' }, care3: { mom: 1, bg: 'hotel', t: '小守护', tune: 'night' }, clue55: { bg: 'hotel', quiet: 1, t: '小守护', tune: 'night' }, rain55: { bg: 'eaves', cast: all7, t: '突然下雨', tune: 'out' }, light55: { bg: 'bay', cast: all7, t: '灯光秀', tune: 'night' }, crowd55: { bg: 'hotel', cast: all7, t: '还没睡', tune: 'night' },
   race0: { bg: 'lion', cast: all7, t: '城市大比赛', tune: 'out' }, race1: { bg: 'bus', t: '第一关', tune: 'out' }, race2: { bg: 'alley', t: '第二关', tune: 'out' }, race3: { bg: 'lion', t: '第三关', tune: 'out' }, show55: { bg: 'bay', cast: all7, t: '天台', tune: 'party' }, wheel55: { bg: 'wheel', cast: all7, t: '摩天轮', tune: 'night' }, who55: { bg: 'wheel', t: '摩天轮', tune: 'night' }, guess55: { bg: 'wheel', t: '摩天轮', tune: 'night' }, end55: { bg: 'wheel', cast: all7, t: '摩天轮', tune: 'night' }, book55: { bg: 'hotel', mom: 1 }, back55: { bg: 'canteen' },
   cat56: { bg: 'street', cast: all7, prop: '夜里', tune: 'night' }, vet56: { bg: 'vet', cast: '铭', t: '宠物医院' }, name56: { bg: 'home', mom: 1 }, two56: { bg: 'home', mom: 1 }, bd50: { mom: 1 }, bd51: { cast: all7, t: '生日', cake: 17, tune: 'party' }, song56: { cast: all7, t: "《Baby's Horizon》", tune: 'party' }, bd52: { mom: 1, quiet: 1, tune: 'night' }, later56: { bg: 'roof', mom: 1, quiet: 1, tune: 'night' }, litter56: { bg: 'home' },
   ex57: { bg: 'exam', t: '十一月考核', crowd: 0 }, res57: { bg: 'room', cast: '文桂', t: '成绩' }, shelter57: { bg: 'yard', cast: '奇文桂罕铭', t: '救助站', tune: 'out' }, eight57: { bg: 'vocal', cast: all7 }, one57: { cast: '奇' }, wool57: { bg: 'room', cast: '文桂' },
@@ -8522,21 +8522,22 @@ const post = (k, v = {}) => { const L = NEWS[k]; if (!L) return; const [n, tag, 
 /* ---------- 对话 ---------- */
 let WEARS = '', tapWho = null, look = null, sc = 'street', cast = null, talk = null, bub = [], ev = null, evAt = 1 / 0, freeing = false, dms = false, running = 0, tapFn = null, optFn = null, shown = '';
 const SELF = { cv: 0 };
-const setSc = (n, who, o = {}) => { globalThis.LILION = !!S?.flag?.lili; if (n !== shown) { const f = $('#fade'); f.className = ''; void f.offsetWidth; f.className = 'on'; shown = n; } $('#dm').innerHTML = ''; if (sh.hidden && !view) G.classList.remove('pan'); PROP = ''; look = null; sc = n; cast = who ? actors(n, who, o) : null; bub = []; ev = null; G.classList.toggle('far', !talk); };
+let SCO = [null, {}];
+const setSc = (n, who, o = {}) => { globalThis.LILION = !!S?.flag?.lili; if (n !== shown) { const f = $('#fade'); f.className = ''; void f.offsetWidth; f.className = 'on'; shown = n; } $('#dm').innerHTML = ''; if (sh.hidden && !view) G.classList.remove('pan'); PROP = ''; look = null; sc = n; SCO = [who, o]; cast = who ? actors(n, who, o) : null; bub = []; ev = null; G.classList.toggle('far', !talk); };
 const line = s => { if (s[0] === '#') return { na: s.slice(1) }; const at = s[0] === '@', q = at ? s.slice(1) : s, [h, ...t] = q.split('|'), nn = { 师: '老师', 导: '导演' }[h]; if (nn) return { at: 1, nn, w: h, ex: '', t: t.join('|') }; return { at, w: h[0], ex: h.slice(1), t: h[0] === '桂' ? own(t.join('|')) : t.join('|') }; }, own = s => s.replace(/(张)?函瑞|瑞瑞/g, '张函瑞').replace('瑞·瑞', '瑞瑞'), sub = (s, v) => s.replace(/\{(.+?)\}/g, (_, k) => v[k] ?? '');
 const tap = () => new Promise(r => { const at = performance.now(); tapFn = () => { if (performance.now() - at < 90) return; tapFn = null; click(); r(); }; });
 const FATE = '这对瑞瑞未来的道路可能有一些影响……', fateP = `<div class="talks fate"><p>${FATE}</p></div>`;
 const asks = (L, f) => `<div class="op">${f ? `<small class="fate">${FATE}</small>` : ''}${L.map((t, i) => `<button class="bt w" id="o${i}" data-k="${i}">${esc(t)}</button>`).join('')}</div>`;
 function box(x, ops, fate) {
   look = null; const pet = x.w && !x.at, name = x.na ? '' : x.at ? x.nn || SEN[x.w] : nm(x.w); talk = pet ? { id: x.w, ex: x.ex } : null; bub = bub.filter(b => b.id !== x.w);
-  if (pet && !(cast || SCENES[sc].cast).some(a => a.id === x.w)) { const ids = cast ? cast.map(a => a.id) : []; cast = actors(sc, [...ids, x.w]); }
+  if (pet && !(cast || SCENES[sc].cast).some(a => a.id === x.w)) { SCO = [[...SCO[0] || [], x.w], SCO[1]]; cast = actors(sc, SCO[0], SCO[1]); }
   ui.innerHTML = `<div class="talk"><div class="box fr ${ops ? 'ask' : ''} ${pet ? '' : 'nop'} ${x.na ? 'na' : ''}" id="box" role="button" tabindex="0">${name ? `<span class="nm" style="background:${x.at ? '#7a5a8c' : COL[x.w]}">${name}</span>` : ''}${pet ? `<div class="pw" style="background-color:${BGC[x.w]}">${P(x.w, { ex: x.ex, talk: 1, wear: x.w === '瑞' ? WEARS : '' }, 'por')}</div>` : ''}<p>${esc(x.na || x.t)}</p>${ops ? asks(ops, fate) : '<i class="nx"></i>'}</div></div>`; fit();
 }
 const choose = () => new Promise(r => optFn = i => { optFn = null; click(); r(i); });
 const clear = () => { ui.innerHTML = ''; lastP = ''; talk = null; tapFn = optFn = null; fit(); };
 /* 演一段：l 台词，o 选项 [说法, 反应, 效果, 条件]，z 选完都会说的 */
 async function play(x, { vars = {}, title = '', map = s => s, quiet, crowd, pose, eff = s => s, mom, stay, prop = '', fate } = {}) {
-  const L = a => (a || []).map(s => map(sub(s, vars))), list = (x.o || []).filter(o => !o[3] || need(o[3])), all = [...L(x.l), ...list.flatMap(o => L(o[1])), ...L(x.z)].map(line).filter(y => y.w && !y.at).map(y => y.w);
+  const L = a => (a || []).map(s => map(sub(s, vars))), list = (x.o || []).filter(o => !o[3] || need(o[3])), all = [...L(x.l), ...mom && list.length ? [] : [...list.flatMap(o => L(o[1])), ...L(x.z)]].map(line).filter(y => y.w && !y.at).map(y => y.w);
   if (!stay) setSc(x.bg || 'room', [...new Set(['瑞', ...(x.cast || x.w || ''), ...all])].filter(i => PETS[i]).slice(0, 8), { quiet, crowd, pose }); PROP = prop; tag(title); bgm(BG.base || 'day');
   const run = async a => { for (const s of a) { box(line(s)); await tap(); } }, l = L(x.l);
   if (!list.length) await run(l); else {
@@ -9257,7 +9258,7 @@ Object.assign(STEP, {
     const me = running, c = SET5[k] || {}; BG.base = c.tune || 'day'; const B = act5(k), vars = v5(k), sn = sen3(), map = s => s.replace(/^@([甲乙])/, (_, y) => '@' + sn[y === '甲' ? 0 : 1]); if (!B) return;
     if (k === 'xmas5') DECO = 'xmas'; const ps = MOVES[c.prop] ? Object.fromEntries(PIDS.map(i => [i, MOVES[c.prop]])) : c.bg === 'stage' && k !== 'hisn53' ? k === 'band54' ? { 瑞: 'guitar', 罕: 'guitar', 恒: 'drum', 铭: 'bass' } : { [k === 'his53' ? vars.x : '瑞']: 'sing' } : k === 'ex57' || k === 'vocal52' ? { 瑞: 'sing' } : undefined;
     for (const [n, b] of B.entries()) {
-      const ev = k === 'bd51' || k === 'song56'; if (ev) { DECO = 'bday'; CAKE = 17; WEARS = 'crown'; } const cast = c.cast || (/\{x\}|\{X\}|\{y\}/.test(JSON.stringify(b)) ? (/^care/.test(k) ? vars.y : vars.x + (k === 'guess55' ? vars.y : '')) : !ACT5[k]?.length ? vars.x : '');
+      const ev = k === 'bd51' || k === 'song56'; if (ev) { DECO = 'bday'; CAKE = 17; WEARS = 'crown'; } const cast = c.cast || (c.mom && (!c.bg || /^care/.test(k)) ? '' : /\{x\}|\{X\}|\{y\}/.test(JSON.stringify(b)) ? (/^care/.test(k) ? vars.y : vars.x + (k === 'guess55' ? vars.y : '')) : !ACT5[k]?.length ? vars.x : '');
       const i = await play({ bg: c.bg || 'dorm', cast, ...b }, { vars, map, title: c.t || '', mom: !!c.mom, quiet: !!c.quiet || !!c.mom && !c.bg, crowd: c.crowd === 0 || c.cast === ALL7 ? false : undefined, prop: c.prop || '', pose: ps, fate: k === 'want54' || k === 'later56' }); if (me !== running) return; this.after5(k, b.o ? i : -1, n, vars);
     }
     const gain = { rank52: 'fans+14 rep+2', last53: 'fans+18 rep+2', arrow53: 'fans+12 va+2', tv54: 'fans+14 rep+2 st+3', abroad54: 'cr+8 vo+3', rest54: 'grie-30 mood+12', group: 'fans+6 va+1', shelter57: 'nice+1 mood+4', tv58: 'fans+10 va+3', gala60: 'fans+20 rep+2', end55: 'fans+16 va+4' }[k]; if (gain) pop(apply(gain));
