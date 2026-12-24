@@ -326,6 +326,8 @@ img.px{width:var(--z);height:var(--z);flex:none;image-rendering:pixelated}.row.o
 .jobs.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.jobs.four button{border-width:12px 4px}
 .trio{display:grid;gap:7px;margin-bottom:8px}.trio .row{min-height:54px;width:100%;display:flex;align-items:center;gap:8px;padding:0 4px}.trio .row b{flex:0 0 3em;text-align:left}.trio .row span{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:1}.trio .row i{display:grid;place-items:center;height:40px;padding:0;background:#fff7ee;box-shadow:inset 0 0 0 2px #ead9c8;overflow:hidden}.trio canvas{height:40px;width:auto;max-width:none}.lsay{margin:8px 0 0;text-align:center;font-size:var(--f15,15px);color:#8a5a72}
 .trio+.pals button{min-height:44px}
+
+.op .fate,.talks.fate p{display:block;margin:0;color:#a8375a;font-size:var(--f15,15px);line-height:1.35;text-align:center}.op .fate{padding:2px 4px 3px}.talks.fate{margin-top:8px}
 </style>
 </head>
 <body>
@@ -1641,10 +1643,10 @@ const MEET = [
     ['那你数', ['文|好，那我小声数，你跟着我起来'], '文+5 st+5 mood+3'],
     ['我上次先起来了好尴尬', ['文|没事的，镜头没有拍到', '瑞|你怎么知道呀', '文|我回去看了'], '文+5 st+3'],
     ['万一你数错了', ['文|就三个数，不会错的'], '文+4 st+4 fun+1']] },
-  { id: 'm18', act: '撸猫', w: '橹', l: ['#王橹杰来家里玩，蹲在国咪面前半天了', '瑞|橹橹你在干嘛呀', '橹|它一直看我，我都不敢先动'], o: [
-    ['你摸一下它', ['橹|它会咬人吗', '瑞|不会的它可乖了', '#他摸了一下就没停过'], '橹+5 mood+5'],
-    ['（蹲下来一起看）', ['#看了十多分钟国咪睡着了'], '橹+6 mood+7'],
-    ['它可能饿了', ['橹|那我来喂', '橹|国咪你好，我叫王橹杰'], '橹+5 mood+4']] },
+  { id: 'm18', act: '撸猫', w: '罕', l: ['#陈思罕来家里玩，蹲在国咪面前半天了', '瑞|罕罕你在干嘛呀', '罕|它一直看我，我都不敢先动'], o: [
+    ['你摸一下它', ['罕|它会咬人吗', '瑞|不会的它可乖了', '#他摸了一下就没停过'], '罕+5 mood+5'],
+    ['（蹲下来一起看）', ['#看了十多分钟国咪睡着了'], '罕+6 mood+7'],
+    ['它可能饿了', ['罕|那我来喂', '罕|国咪你好，我叫陈思罕'], '罕+5 mood+4']] },
   { id: 'm19', act: '听歌', w: '奇', l: ['奇|你在听什么呢给我听听', '奇|这首啊！我单曲循环过', '奇|怎么越听越难过啊'], o: [
     ['换一首开心的', ['奇|别换嘛，我想听完'], '奇-1 cr+3 mood+2'],
     ['你怎么了', ['奇|没事啊', '奇|就昨天跟我妈打电话，她问我累不累我说不累', '奇笑|好了好了不说这个了，下一首'], '奇+8 nice+1'],
@@ -2779,8 +2781,8 @@ MEET.push(
     ['（拿矿泉水去救他）', ['#倒了四瓶矿泉水，张桂源冷得嗷嗷叫', '桂|怎么是冰的啊！'], '桂+7 mood+7'], ['先拍一张', ['桂|你敢！', '#瑞瑞拍完就发到群里了'], '桂-3 桂!4 fun+2 mood+7'], ['那你去楼下洗嘛', ['#他顶着一头泡沫走了两层楼'], '桂+5 mood+6']] },
   { id: 'n40', act: '休息', w: '恒', l: ['恒|瑞瑞，洗衣机在走路', '#洗衣机抖着抖着真的从墙边走出来了'], o: [
     ['按住它！', ['#两个人一人扶一边，一直扶到它转完'], '恒+7 mood+8'], ['你放了多少衣服呀', ['恒|我把所有衣服都放了'], '恒+5 mood+5'], ['叫博文', ['文|里面怎么有一只鞋啊', '文|鞋不能放进去洗的'], '恒+4 文+4 mood+4']] },
-  { id: 'n41', act: '撸猫', w: '恒', l: ['恒|它叫什么名字', '瑞|张建国', '恒|哦，张先生你好', '#国咪看了他一眼'], o: [
-    ['你叫它国咪就可以啦', ['恒|第一次见面，这样叫不太好吧'], '恒+7 mood+7'], ['它说你好', ['恒|真的？你怎么听得懂'], '恒+7 fun+1 mood+7'], ['你给它开个罐头嘛', ['#吃完罐头国咪就坐到他脚上了', '恒|他接受我了'], '恒+7 mood+7']] },
+  { id: 'n41', act: '撸猫', w: '文', l: ['文|它叫什么名字', '瑞|张建国', '文|哦，张先生你好', '#国咪看了他一眼'], o: [
+    ['你叫它国咪就可以啦', ['文|第一次见面，这样叫不太好吧'], '文+7 mood+7'], ['它说你好', ['文|真的？你怎么听得懂'], '文+7 fun+1 mood+7'], ['你给它开个罐头嘛', ['#吃完罐头国咪就坐到他脚上了', '文|他接受我了'], '文+7 mood+7']] },
   { id: 'n42', act: '撸猫', w: '罕', l: ['罕|我来给国咪配个音', '罕|“张函瑞你又回来了！我的饭呢！”'], o: [
     ['在煮了在煮了！', ['罕|“你上次也是这么说的！”', '#国咪刚好喵了一声'], '罕+7 mood+8'], ['它声音才没有这么粗呢', ['罕|“人家的饭呢～”', '瑞|哈哈哈哈哈更不像了'], '罕+6 mood+7'], ['你跟它说它该减肥了', ['罕|“我这个是毛！”'], '罕+6 fun+1 mood+7']] },
   { id: 'n43', act: '听歌', w: '橹', need: 'a橹>=15', l: ['#两个人一人一只耳机听了半天', '橹|你知道这首歌在讲什么吗', '瑞|讲分手的吧', '橹|是讲一个人忘带钥匙了'], o: [
@@ -2913,7 +2915,7 @@ const TALKS = [
 ];
 /* 没人说话的时候，瑞瑞自己起个头 */
 const QUICK = [
-  ['有人吗', [['罕|没有', '桂|没有', '橹|人都走了'], ['奇|有！！', '奇|怎么了怎么了', '瑞|没事 就喊一下']]], ['[国咪的照片]', [['铭|啊好可爱', '奇|它是不是又胖了', '瑞|是毛！'], ['恒|张先生好', '文|哈哈哈']]], ['好饿哦', [['桂|走', '桂|楼下集合', '罕|我鞋已经穿好了'], ['文|食堂还有二十分钟关门', '奇|跑！！！']]],
+  ['有人吗', [['罕|没有', '桂|没有', '橹|人都走了'], ['奇|有！！', '奇|怎么了怎么了', '瑞|没事 就喊一下']]], ['[国咪的照片]', [['铭|啊好可爱', '奇|它是不是又胖了', '瑞|是毛！'], ['文|张先生好', '恒|哈哈哈']]], ['好饿哦', [['桂|走', '桂|楼下集合', '罕|我鞋已经穿好了'], ['文|食堂还有二十分钟关门', '奇|跑！！！']]],
   ['给你们听个东西 [语音]', [['奇|好听！！再来一段', '橹|第二句不错'], ['桂|铃声了', '铭|我也要当铃声']]], ['谁看见我夹子了', [['罕|在你头上', '瑞|……哦'], ['文|在洗手台上 我给你收起来了', '瑞|博文最好啦']]], ['明天几点呀', [['文|八点', '罕|九点', '文|八点', '罕|好的八点'], ['橹|明天再说明天', '文|八点']]],
   ['晚安～', [['铭|瑞瑞晚安！', '文|晚安', '橹|晚安'], ['奇|这么早！才十二点！', '文|？都去睡']]], ['哈哈哈哈哈哈', [['桂|笑什么', '罕|笑什么', '奇|哈哈哈哈我也不知道'], ['橹|他又自己在那儿笑', '罕|你管管他', '橹|管不了']]],
 ];
@@ -5201,7 +5203,7 @@ const ALT3 = {
   pm36: {
     桂: ["桂|张函瑞 你睡没睡", "瑞惊|没有 怎么啦", "桂|没得事 我就是在想 去年这个时候你嗓子就开始哑了 我们都没听出来", "瑞|我自己都没有听出来呀", "桂|今年有哪里不舒服 你要跟我说哈"],
     奇: ["奇|瑞瑞 我今天跟我爸妈吵架了", "瑞|啊 怎么了呀", "奇|也没什么 我现在不生气了 我就是想跟你说一下", "瑞|那你去跟他们说说话嘛 说完来跟我讲", "奇|好！我去了！"],
-    橹: ["橹|张函瑞 我外婆家门口有一只猫 长得好像国咪", "瑞|真的吗！给我看给我看", "橹|[图片]", "橹|它也不理我", "瑞笑|哈哈哈哈那真的很像", "橹|我明天再去试一下 摸到了跟你说"],
+    橹: ["橹|张函瑞 我外婆家门口有一只猫 长得好像国咪", "瑞|真的吗！给我看给我看", "橹|[图片]", "橹|我给它拍了好多张 都发给你", "瑞笑|哈哈哈哈那真的很像", "橹|我跟我外婆说它像你家的猫 她现在也叫它国咪"],
     恒: ["恒|瑞瑞 你六月写的那首歌 我会打鼓了", "瑞|你什么时候学的呀！", "恒|今天 我拿筷子打的 我妈妈说碗要破了", "瑞笑|哈哈哈哈你别打碗！回来打给我听"],
     文: ["文|瑞瑞 我今天跟我妈妈学做了可乐鸡翅", "瑞|好吃吗！", "文|还可以 回去我做给你吃 你现在可以吃了", "瑞|博文你怎么这么好"],
     罕: ["罕|函瑞哥哥 我奶奶今天问我 你那个唱歌很好听的朋友怎么没来", "瑞|奶奶知道我呀！", "罕|她手机里存了你的歌 每天早上都放", "瑞|那你录个视频，我唱给她听"],
@@ -6326,8 +6328,8 @@ const ACT4 = {
       ["方的", ["#戴上去像老师，杨博文自己对着镜子坐直了"], "mood+7"],
       ["你全都试一遍", ["#试了二十多副，最后买的是第一副"], "mood+7"]] }],
   w2: [
-    { l: ["#瑞瑞和陈奕恒去给国咪挑了一个很软的窝，拿回家打开放好"], o: [
-      ["国咪你来试试呀", ["#国咪闻了闻，走过去，钻进装窝的那个纸箱里了", "恒|那我们是不是只要买箱子就可以"], "mood+7 恒+6"],
+    { l: ["#瑞瑞和陈思罕去给国咪挑了一个很软的窝，拿回家打开放好"], o: [
+      ["国咪你来试试呀", ["#国咪闻了闻，走过去，钻进装窝的那个纸箱里了", "罕|那我们是不是只要买箱子就可以"], "mood+7 罕+6"],
       ["（把旧毛衣放进去）", ["#国咪马上就躺进去了，还踩了好几下"], "mood+7"]] }],
   w3: [
     { l: ["#陈浚铭抓了二十次，一个都没有抓到", "铭|它明明都起来了！到洞口就掉！"], o: [
@@ -6692,7 +6694,7 @@ add(MEET, [
 /* ---------- 宿舍里、周末碰到的 ---------- */
 const h = (k, id, w, bg, o = {}) => ({ id, w, bg, ...T4[k][0], ...o });
 add(HAPPEN, [
-  h('m1', '4Q1', '罕奇文铭', 'dorm'), h('m2', '4Q2', '桂橹铭恒', 'dorm', { need: 'mo:3,6,7' }), h('m3', '4Q3', '桂', 'canteen'), h('m4', '4Q4', '奇', 'dorm'), h('m5', '4Q5', '桂恒橹', 'canteen'), h('m6', '4Q6', '罕文', 'roof'), h('w1', '4Q7', '文', 'shop2'), h('w2', '4Q8', '恒', 'home'), h('w3', '4Q9', '铭', 'shop2'),
+  h('m1', '4Q1', '罕奇文铭', 'dorm'), h('m2', '4Q2', '桂橹铭恒', 'dorm', { need: 'mo:3,6,7' }), h('m3', '4Q3', '桂', 'canteen'), h('m4', '4Q4', '奇', 'dorm'), h('m5', '4Q5', '桂恒橹', 'canteen'), h('m6', '4Q6', '罕文', 'roof'), h('w1', '4Q7', '文', 'shop2'), h('w2', '4Q8', '罕', 'home'), h('w3', '4Q9', '铭', 'shop2'),
   { id: '4Q10', w: '铭恒', bg: 'canteen', need: 'mo:3,6', l: ['#食堂来了一台冰淇淋机，阿姨说一人一个，自己打', '铭|我要打最高的！'], o: [
     ['小铭，要歪了要歪了！', ['#陈浚铭赶快低头去接，鼻子上全是冰淇淋'], '铭+7 mood+8'], ['（自己慢慢打）', ['#瑞瑞打了一个很漂亮的，陈奕恒拍了一张照，说可以当头像'], '恒+5 mood+8'], ['恒恒你要什么味道', ['恒|一半一半', '#机器只有香草的，两半都是香草'], '恒+6 mood+7']] },
   { id: '4Q11', w: '奇文', bg: 'dorm', l: ['#左奇函定了六点的闹钟，响了十分钟，他自己没有醒，别人全醒了'], o: [
@@ -7022,21 +7024,22 @@ const SELF = { cv: 0 };
 const setSc = (n, who, o = {}) => { if (n !== shown) { const f = $('#fade'); f.className = ''; void f.offsetWidth; f.className = 'on'; shown = n; } $('#dm').innerHTML = ''; if (sh.hidden && !view) G.classList.remove('pan'); PROP = ''; look = null; sc = n; cast = who ? actors(n, who, o) : null; bub = []; ev = null; G.classList.toggle('far', !talk); };
 const line = s => { if (s[0] === '#') return { na: s.slice(1) }; const at = s[0] === '@', q = at ? s.slice(1) : s, [h, ...t] = q.split('|'), nn = { 师: '老师', 导: '导演' }[h]; if (nn) return { at: 1, nn, w: h, ex: '', t: t.join('|') }; return { at, w: h[0], ex: h.slice(1), t: h[0] === '桂' ? own(t.join('|')) : t.join('|') }; }, own = s => s.replace(/(张)?函瑞|瑞瑞/g, '张函瑞').replace('瑞·瑞', '瑞瑞'), sub = (s, v) => s.replace(/\{(.+?)\}/g, (_, k) => v[k] ?? '');
 const tap = () => new Promise(r => { const at = performance.now(); tapFn = () => { if (performance.now() - at < 90) return; tapFn = null; click(); r(); }; });
-const asks = L => `<div class="op">${L.map((t, i) => `<button class="bt w" id="o${i}" data-k="${i}">${esc(t)}</button>`).join('')}</div>`;
-function box(x, ops) {
+const FATE = '这对瑞瑞未来的道路可能有一些影响……', fateP = `<div class="talks fate"><p>${FATE}</p></div>`;
+const asks = (L, f) => `<div class="op">${f ? `<small class="fate">${FATE}</small>` : ''}${L.map((t, i) => `<button class="bt w" id="o${i}" data-k="${i}">${esc(t)}</button>`).join('')}</div>`;
+function box(x, ops, fate) {
   look = null; const pet = x.w && !x.at, name = x.na ? '' : x.at ? x.nn || SEN[x.w] : nm(x.w); talk = pet ? { id: x.w, ex: x.ex } : null; bub = bub.filter(b => b.id !== x.w);
   if (pet && !(cast || SCENES[sc].cast).some(a => a.id === x.w)) { const ids = cast ? cast.map(a => a.id) : []; cast = actors(sc, [...ids, x.w]); }
-  ui.innerHTML = `<div class="talk"><div class="box fr ${ops ? 'ask' : ''} ${pet ? '' : 'nop'} ${x.na ? 'na' : ''}" id="box" role="button" tabindex="0">${name ? `<span class="nm" style="background:${x.at ? '#7a5a8c' : COL[x.w]}">${name}</span>` : ''}${pet ? `<div class="pw" style="background-color:${BGC[x.w]}">${P(x.w, { ex: x.ex, talk: 1, wear: x.w === '瑞' ? WEARS : '' }, 'por')}</div>` : ''}<p>${esc(x.na || x.t)}</p>${ops ? asks(ops) : '<i class="nx"></i>'}</div></div>`; fit();
+  ui.innerHTML = `<div class="talk"><div class="box fr ${ops ? 'ask' : ''} ${pet ? '' : 'nop'} ${x.na ? 'na' : ''}" id="box" role="button" tabindex="0">${name ? `<span class="nm" style="background:${x.at ? '#7a5a8c' : COL[x.w]}">${name}</span>` : ''}${pet ? `<div class="pw" style="background-color:${BGC[x.w]}">${P(x.w, { ex: x.ex, talk: 1, wear: x.w === '瑞' ? WEARS : '' }, 'por')}</div>` : ''}<p>${esc(x.na || x.t)}</p>${ops ? asks(ops, fate) : '<i class="nx"></i>'}</div></div>`; fit();
 }
 const choose = () => new Promise(r => optFn = i => { optFn = null; click(); r(i); });
 const clear = () => { ui.innerHTML = ''; lastP = ''; talk = null; tapFn = optFn = null; fit(); };
 /* 演一段：l 台词，o 选项 [说法, 反应, 效果, 条件]，z 选完都会说的 */
-async function play(x, { vars = {}, title = '', map = s => s, quiet, crowd, pose, eff = s => s, mom, stay, prop = '' } = {}) {
+async function play(x, { vars = {}, title = '', map = s => s, quiet, crowd, pose, eff = s => s, mom, stay, prop = '', fate } = {}) {
   const L = a => (a || []).map(s => map(sub(s, vars))), list = (x.o || []).filter(o => !o[3] || need(o[3])), all = [...L(x.l), ...list.flatMap(o => L(o[1])), ...L(x.z)].map(line).filter(y => y.w && !y.at).map(y => y.w);
   if (!stay) setSc(x.bg || 'room', [...new Set(['瑞', ...(x.cast || x.w || ''), ...all])].filter(i => PETS[i]).slice(0, 8), { quiet, crowd, pose }); PROP = prop; tag(title); bgm(BG.base || 'day');
   const run = async a => { for (const s of a) { box(line(s)); await tap(); } }, l = L(x.l);
   if (!list.length) await run(l); else {
-    await run(l.slice(0, -1)); box(line(l.at(-1)), list.map(o => sub(o[0], vars))); const k = await choose(), o = list[k], act = /^（.*）$/.test(o[0]), out = apply(eff(sub(o[2] || '', vars)));
+    await run(l.slice(0, -1)); box(line(l.at(-1)), list.map(o => sub(o[0], vars)), fate); const k = await choose(), o = list[k], act = /^（.*）$/.test(o[0]), out = apply(eff(sub(o[2] || '', vars)));
     if (!act && !mom && o[0].length < 15) bub = [{ id: '瑞', t: sub(o[0], vars), end: performance.now() + 2600 }]; pop(out); if (out.some(q => /和好/.test(q[0]))) chime(); await run([...L(o[1]), ...L(x.z)]); tag(''); clear(); return x.o.indexOf(o);
   }
   tag(''); clear();
@@ -7592,7 +7595,7 @@ Object.assign(STEP, {
   grow3() { even(); hud(); },
   /* 八月：《克卜勒》找谁一起唱 */
   async pick() {
-    if (S.set) return; let x = null; setSc('room', null); for (;;) { const i = await wait(panel('跟谁一起唱', `<div class="pals">${MATES.map(y => `<button id="p${y}" data-k="p${y}" class="${x === y ? 'on' : ''}" ${cold(y) ? 'disabled' : ''}>${P(y, { ex: cold(y) ? '气' : x === y ? '笑' : '' })}<b>${nm(y)}</b></button>`).join('')}</div><div class="talks">${x ? `<p>${P(x, { ex: '笑' })}<q>${any(PAIRSAY[x])}</q></p>` : `<p>${P('瑞')}<q>《克卜勒》，要两个人</q></p>`}</div>`, `<button class="bt r" id="ok" data-k="ok" ${x ? '' : 'disabled'}>就他了</button>`, 'low', 0)); if (i === 'ok') break; x = i[1]; }
+    if (S.set) return; let x = null; setSc('room', null); for (;;) { const i = await wait(panel('跟谁一起唱', `<div class="pals">${MATES.map(y => `<button id="p${y}" data-k="p${y}" class="${x === y ? 'on' : ''}" ${cold(y) ? 'disabled' : ''}>${P(y, { ex: cold(y) ? '气' : x === y ? '笑' : '' })}<b>${nm(y)}</b></button>`).join('')}</div><div class="talks">${x ? `<p>${P(x, { ex: '笑' })}<q>${any(PAIRSAY[x])}</q></p>` : `<p>${P('瑞')}<q>《克卜勒》，要两个人</q></p>`}</div>${fateP}`, `<button class="bt r" id="ok" data-k="ok" ${x ? '' : 'disabled'}>就他了</button>`, 'low', 0)); if (i === 'ok') break; x = i[1]; }
     clear(); S.far[x] = S.m; await play({ bg: 'vocal', cast: x, l: ALT3.pick[x] }, {}); pop(apply(`${x}+8 mood+4`)); S.duet = S.duet.filter(q => q.m !== 30); S.duet.push({ m: 30, x, hi: 0 }); return STEP.cast2(30, x);
   },
   /* 三样都考，直接出名次；声乐他变声也是第一 */
@@ -7632,7 +7635,7 @@ const act4 = k => { // 这一段今年该演哪个样子
 };
 /* 上台：前面一段、鞠躬、下台 */
 /* 双人舞台找谁：冷战的不能选 */
-async function mate4(say) { let x = null; setSc('room', null); for (;;) { const i = await wait(panel('跟谁一起唱', `<div class="pals">${MATES.map(y => `<button id="p${y}" data-k="p${y}" class="${x === y ? 'on' : ''}" ${cold(y) ? 'disabled' : ''}>${P(y, { ex: cold(y) ? '气' : x === y ? '笑' : '' })}<b>${nm(y)}</b></button>`).join('')}</div><div class="talks">${x ? `<p>${P(x, { ex: '笑' })}<q>${any(PAIRSAY[x])}</q></p>` : `<p>${P('瑞')}<q>${say}</q></p>`}</div>`, `<button class="bt r" id="ok" data-k="ok" ${x ? '' : 'disabled'}>就他了</button>`, 'low', 0)); if (i === 'ok') break; x = i[1]; } clear(); return x; }
+async function mate4(say) { let x = null; setSc('room', null); for (;;) { const i = await wait(panel('跟谁一起唱', `<div class="pals">${MATES.map(y => `<button id="p${y}" data-k="p${y}" class="${x === y ? 'on' : ''}" ${cold(y) ? 'disabled' : ''}>${P(y, { ex: cold(y) ? '气' : x === y ? '笑' : '' })}<b>${nm(y)}</b></button>`).join('')}</div><div class="talks">${x ? `<p>${P(x, { ex: '笑' })}<q>${any(PAIRSAY[x])}</q></p>` : `<p>${P('瑞')}<q>${say}</q></p>`}</div>${fateP}`, `<button class="bt r" id="ok" data-k="ok" ${x ? '' : 'disabled'}>就他了</button>`, 'low', 0)); if (i === 'ok') break; x = i[1]; } clear(); return x; }
 async function song4(k, n, who, v = {}) { const me = running, b = ACT4[k]?.[0], c = SET4[k] || {}, o = { title: `《${n}》`, vars: v, crowd: false }; if (b) { await play({ bg: c.bg || 'back', cast: who.join(''), l: b.l, o: b.o }, { ...o, pose: c.bg === 'stage' ? poses('唱', ['瑞', ...who]) : undefined }); if (me !== running) return; } S.node = { n, k: '唱', who: who[0], all: who, f: 1 }; await STEP.perform(); if (me !== running) return; chime(); if (b?.z) { dms = true; await play({ bg: 'stage', cast: who.join(''), l: b.z }, { ...o, pose: poses('唱', ['瑞', ...who]) }); dms = false; } }
 const say4 = async (L, o = {}) => { for (const l of L) await play({ bg: 'kart', cast: '奇文铭', l }, { title: '卡丁车', crowd: false, ...o }); };
 Object.assign(STEP, {
@@ -7640,7 +7643,7 @@ Object.assign(STEP, {
     const me = running, c = SET4[k] || {}; BG.base = c.tune || 'day'; const B = act4(k), vars = v4(k), sn = sen3(), map = s => s.replace(/^@([甲乙])/, (_, y) => '@' + sn[y === '甲' ? 0 : 1]); if (!B) return;
     if (k === 'heart8' || k === 'ifcan') return this.song45(k, vars); if (k === 'xmas4') DECO = 'xmas'; const ps = MOVES[c.prop] && c.prop !== '摘枇杷' ? Object.fromEntries(PIDS.map(i => [i, MOVES[c.prop]])) : c.bg === 'stage' && ['tvo', 'voice'].includes(k) ? { 瑞: 'sing' } : undefined;
     for (const [n, b] of B.entries()) { const ev = k === 'bd41' && n; if (ev) { DECO = 'bday'; CAKE = c.cake; WEARS = 'crown'; } const cast = c.cast || (/\{x\}|\{X\}/.test(JSON.stringify(b)) ? vars.x + vars.y : CLOSE4[vars.x] && ALT4[k] ? vars.x : '');
-      const i = await play({ bg: ev ? 'eat' : c.bg || 'dorm', cast, ...b }, { vars, map, title: k === 'hard' || k === 'notme' ? '' : c.t || '', mom: !!c.mom, quiet: !!c.quiet || !!c.mom && !c.bg, crowd: c.crowd === 0 || c.cast === ALL7 ? false : undefined, prop: c.prop || '', pose: ps }); if (me !== running) return; this.after4(k, b.o ? i : -1, n, vars); }
+      const i = await play({ bg: ev ? 'eat' : c.bg || 'dorm', cast, ...b }, { vars, map, title: k === 'hard' || k === 'notme' ? '' : c.t || '', mom: !!c.mom, quiet: !!c.quiet || !!c.mom && !c.bg, crowd: c.crowd === 0 || c.cast === ALL7 ? false : undefined, prop: c.prop || '', pose: ps, fate: k === 'big4' }); if (me !== running) return; this.after4(k, b.o ? i : -1, n, vars); }
     if (k === 'bd41') { const cc = colds()[0]; pop(apply(`fans+14 rep+1 mood+6 ${cc ? cc + '!-30' : ''}`)); S.gos.push([S.m, '张函瑞 十六岁']); S.news.unshift([S.m, '橙子味的风', '生日', ...BD4.news, Math.round(S.fans * .15 + 200)]); } if (k === 'res2') pop(apply(`fans+${S.tw.s > 0 ? 22 : 16} rep+2`)); if (k === 'tug') pop(apply('fans+12 rep+2 va+2')); if (k === 'gala45') pop(apply('fans+20 rep+2')); if (k === 'total') { pop(apply(`fans+${S.lane?.win ? 26 : 20} rep+3`)); S.gos.push([S.m, '张函瑞 票数最高']); } if (k === 'tvo') pop(apply('fans+12 rep+2'));
     if (!S.flag['net' + S.m]) { S.flag['net' + S.m] = 1; for (const j of NET4AT[S.m] || []) if (j !== 6 || !S.flag.gala) { const [t, cm] = NET4[j]; S.news.unshift([S.m, any(['第八遍重看', '桃桃乌龙', '今天也没写作业']), '超话', t, cm, Math.round(rd(.06, .18) * S.fans + 80)]); } } S.news.length = Math.min(S.news.length, 14); CAKE = 13; DECO = ''; WEARS = '';
   },
@@ -7897,7 +7900,7 @@ const V = {
   },
   方向() {
     wd ||= { k: S.way?.k || 0, o: [...S.way?.o || []] }; const W = WAYS[wd.k], full = wd.o.length === 3, lv = i => { const j = wd.o.indexOf(i); return j >= 0 ? wd.k === 2 ? 1 : j ? 2 : 1 : full ? wd.k : 0; };
-    return panel('发展方向', `<div class="cards way">${WAYS.map(([n, c, o], i) => `<button class="card ${i === wd.k ? 'on' : ''}" id="w${i}" data-w="${i}" aria-pressed="${i === wd.k}"><span style="background-color:${c}">${P('瑞', o)}</span><b>${n}</b></button>`).join('')}</div><div class="talks one"><p>${P('瑞', { ex: '笑', talk: 1 })}<q>${W[3] && full ? W[5] : W[4]}</q></p></div>${W[3] ? `<div class="wk">${COURSE.map((c, i) => ckOn(i) ? `<button class="row ${wd.o.includes(i) ? 'on' : ''}" id="v${i}" data-v="${i}" aria-pressed="${wd.o.includes(i)}"><i class="n${lv(i)}">${lv(i) || ''}</i><b>${cname(i)}</b></button>` : '').join('')}</div>` : ''}`, `<button class="bt r" id="wok" ${W[3] && !full ? 'disabled' : ''}>${W[3] && !full ? `再选 ${3 - wd.o.length} 样` : '就这样'}</button>`);
+    return panel('发展方向', `<div class="cards way">${WAYS.map(([n, c, o], i) => `<button class="card ${i === wd.k ? 'on' : ''}" id="w${i}" data-w="${i}" aria-pressed="${i === wd.k}"><span style="background-color:${c}">${P('瑞', o)}</span><b>${n}</b></button>`).join('')}</div><div class="talks one"><p>${P('瑞', { ex: '笑', talk: 1 })}<q>${W[3] && full ? W[5] : W[4]}</q></p></div>${W[3] ? `<div class="wk">${COURSE.map((c, i) => ckOn(i) ? `<button class="row ${wd.o.includes(i) ? 'on' : ''}" id="v${i}" data-v="${i}" aria-pressed="${wd.o.includes(i)}"><i class="n${lv(i)}">${lv(i) || ''}</i><b>${cname(i)}</b></button>` : '').join('')}</div>` : ''}${fateP}`, `<button class="bt r" id="wok" ${W[3] && !full ? 'disabled' : ''}>${W[3] && !full ? `再选 ${3 - wd.o.length} 样` : '就这样'}</button>`);
   },
   手机() {
     const body = app === '微博' ? `<div class="hot">${hots.slice(0, 4).map((h, i) => `<span><b>${i + 1}</b>${esc(h)}</span>`).join('')}</div>${feed.map((f, i) => art(...f, i)).join('')}` : app === '热搜' ? `<ol class="rank">${hots.map((h, i) => `<li><b>${i + 1}</b><span>${esc(h)}</span>${i < 2 ? '<i>爆</i>' : i < 5 && i % 2 ? '<i class="n">新</i>' : ''}</li>`).join('')}</ol>` : chatView();
