@@ -304,6 +304,9 @@ img.px{width:var(--z);height:var(--z);flex:none;image-rendering:pixelated}.row.o
 .msg>div{min-width:0;max-width:calc(100% - 108px)}
 #ping span{min-width:0;flex:1}#ping i{display:block;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-height:559px) and (orientation:landscape){.side{top:calc(50% + 24px)}}
+.ways button{display:inline-flex;align-items:center;gap:6px}.ways button:before{content:"";width:14px;height:14px;flex:none;background:#fff;box-shadow:inset 0 0 0 2px #dcb6bd}.ways .on:before{box-shadow:none;background:linear-gradient(#cf4468,#cf4468) 2px 6px/3px 3px,linear-gradient(#cf4468,#cf4468) 5px 9px/3px 3px,linear-gradient(#cf4468,#cf4468) 8px 6px/3px 3px,linear-gradient(#cf4468,#cf4468) 10px 3px/3px 3px,#fff;background-repeat:no-repeat}
+.sfv{position:absolute;left:50%;top:calc(50% - 26px);transform:translate(-50%,-50%);width:min(86vw,54vh,420px);padding:14px 10px 30px;background:#4a3550;border-radius:22px;box-shadow:0 0 0 3px #f3d9a4,0 10px 0 #0003;pointer-events:none}.sfv canvas{display:block;width:100%;aspect-ratio:1;border-radius:8px;image-rendering:pixelated}.sfv:after{content:"";position:absolute;left:50%;bottom:9px;width:56px;height:6px;margin-left:-28px;border-radius:3px;background:#8b7494}
+@media(orientation:landscape) and (max-height:560px){.sfv{top:calc(50% - 14px);width:min(46vh,300px);padding:10px 8px 20px}.sfv:after{bottom:6px}}
 </style>
 </head>
 <body>
@@ -2587,32 +2590,47 @@ const EXLINE = {
   跳: { hi: [['#瑞瑞一个动作都没跳错'], ['#瑞瑞跳完了', '瑞|呼，我能坐下来吗'], ['#左奇函在后面喊了一声好！', '#老师看了他一眼，他马上坐好了'], ['#最快的那一段瑞瑞全都跟上了']], lo: [['#转圈的时候晃了一下，还好站住了'], ['#有个动作慢了半拍', '瑞|我就知道是那里，练的时候也老错']] },
   乐: { hi: [['#平时老弹错的那个地方，今天没弹错', '瑞笑|过了！！'], ['#陈浚铭在后面给他举了两个大拇指'], ['#从头到尾都没停过，老师在本子上画了个圈'], Object.assign(['#瑞瑞打完了', '奇|好！！！', '#老师让左奇函坐下'], { drum: 1 })], lo: [['#中间弹错了一下，但是没停，接着弹完了'], ['瑞|我手有点抖……', '#老师说没事，他第一次考试手也抖']] },
 };
+/* no 是以前用过、现在不出的（留着位置，存档按位置记）；two 要台上不止他一个 */
 const BIT = {
   唱: [
-    { l: ['#歌的第一句就是瑞瑞唱'], o: [['（闭上眼睛唱）', ['#他一开口台下就安静了'], 'bit+6'], ['（看着台下唱）', ['#有个妈咪举着灯牌手一直在抖，瑞瑞对她笑了一下'], 'bit+5 fans+2'], ['（先吸一口气）', ['#吸气太大声，被话筒收进去了', '#不过后面唱得很稳'], 'bit+4 mood+2']] },
-    { l: ['#马上就要唱到高音那句了'], o: [['（往上顶）', ['#唱上去了，还唱了好几秒'], 'bit+8', 'vo>=95'], ['（轻轻带过去）', ['#后排有人小声说了句天哪'], 'bit+6'], ['（照平时练的来）', ['#跟平时练的一样稳'], 'bit+4']] },
+    { no: 1, l: ['#歌的第一句就是瑞瑞唱'], o: [['（闭上眼睛唱）', ['#他一开口台下就安静了'], 'bit+6'], ['（看着台下唱）', ['#有个妈咪举着灯牌手一直在抖，瑞瑞对她笑了一下'], 'bit+5 fans+2'], ['（先吸一口气）', ['#吸气太大声，被话筒收进去了', '#不过后面唱得很稳'], 'bit+4 mood+2']] },
+    { no: 1, l: ['#马上就要唱到高音那句了'], o: [['（往上顶）', ['#唱上去了，还唱了好几秒'], 'bit+8', 'vo>=95'], ['（轻轻带过去）', ['#后排有人小声说了句天哪'], 'bit+6'], ['（照平时练的来）', ['#跟平时练的一样稳'], 'bit+4']] },
     { l: ['#唱到第二段，伴奏突然没声音了'], o: [['（接着清唱）', ['#他唱了四句伴奏才回来，居然刚好对上了'], 'bit+9 fans+3 rep+1'], ['（看一眼旁边的工作人员）', ['#工作人员比了个手势，让他从头再来', '#第二遍也唱得很好'], 'bit+2'], ['（带大家打拍子）', ['#一开始只有前两排在拍，后来所有人都在拍'], 'bit+7 fun+1']] },
     { l: ['#唱到一半突然忘了下一句是什么'], o: [['（哼过去）', ['#后来还有人问他这段是不是新编的'], 'bit+4'], ['（把话筒举出去）', ['#台下真的帮他唱了'], 'bit+6 fans+2'], ['（看一眼手心）', ['#手心写了歌词，但是手汗把字弄糊了', '#还好他自己又想起来了'], 'bit+1 mood-2']] },
-    { l: ['#歌唱到最后一句了'], o: [['（多留一拍）', ['#唱完过了两秒，台下才开始鼓掌'], 'bit+7'], ['（笑一下）', ['#大屏幕刚好拍到他在笑'], 'bit+5 fans+2'], ['（深深鞠个躬）', ['#夹子掉地上了，他捡起来又鞠了一个躬'], 'bit+3 rep+2']] },
+    { no: 1, l: ['#歌唱到最后一句了'], o: [['（多留一拍）', ['#唱完过了两秒，台下才开始鼓掌'], 'bit+7'], ['（笑一下）', ['#大屏幕刚好拍到他在笑'], 'bit+5 fans+2'], ['（深深鞠个躬）', ['#夹子掉地上了，他捡起来又鞠了一个躬'], 'bit+3 rep+2']] },
     { l: ['#上了台才发现话筒架太高了'], o: [['（踮着脚唱）', ['#唱完一整段，工作人员才弯着腰跑上来帮他调低'], 'bit+4 fans+3'], ['（把话筒拔下来）', ['#拿在手里，正好可以边走边唱'], 'bit+6'], ['（自己拧）', ['#一拧，话筒直接掉到膝盖那儿去了', '#台下都在笑，他自己也笑了'], 'bit+3 fun+1 mood+3']] }],
   跳: [
-    { l: ['#前奏响了，跳舞的第一个动作要大家一起'], o: [['（发力）', ['#八个人一起跺下去，声音好响'], 'bit+6'], ['（留点力气）', ['#跳到后面他还很有力气'], 'bit+6 fit+1'], ['（跟着心跳来）', ['#一紧张跳快了，到第二句才跟上音乐'], 'bit+2']] },
+    { no: 1, l: ['#前奏响了，跳舞的第一个动作要大家一起'], o: [['（发力）', ['#八个人一起跺下去，声音好响'], 'bit+6'], ['（留点力气）', ['#跳到后面他还很有力气'], 'bit+6 fit+1'], ['（跟着心跳来）', ['#一紧张跳快了，到第二句才跟上音乐'], 'bit+2']] },
     { l: ['#转身的时候发现地上有一点水'], o: [['（顺势滑一下）', ['#看起来好像本来就是这么编的'], 'bit+8', 'da>=70'], ['（踩稳了再转）', ['#慢了半拍，不过马上就追上了'], 'bit+4'], ['（绕过去）', ['#位置站偏了一点，下一个动作又走回来了'], 'bit+3']] },
     { l: ['#跳到一半鞋带开了'], o: [['（不管它）', ['#跳完才发现鞋子都快掉了'], 'bit+5 fit+1'], ['（趁蹲下的动作塞进去）', ['#台下都没人看出来'], 'bit+7'], ['（跳得小一点）', ['#别人没发现，他自己有点不甘心'], 'bit-1']] },
-    { l: ['#跳到最后一个动作要停住'], o: [['（看镜头）', ['#明明在喘气，眼睛一下都没眨'], 'bit+6 fans+2'], ['（看地板）', ['#汗一直往下滴'], 'bit+3'], ['（没忍住笑了）', ['#台下看到他笑，叫得更大声了'], 'bit+5 mood+3']] },
+    { no: 1, l: ['#跳到最后一个动作要停住'], o: [['（看镜头）', ['#明明在喘气，眼睛一下都没眨'], 'bit+6 fans+2'], ['（看地板）', ['#汗一直往下滴'], 'bit+3'], ['（没忍住笑了）', ['#台下看到他笑，叫得更大声了'], 'bit+5 mood+3']] },
     { l: ['#这一段可以自己加动作'], o: [['（来个转圈）', ['#瑞瑞转了三圈还站稳了，自己都没想到'], 'bit+7'], ['（学国咪伸懒腰）', ['#台下愣了一下，然后都笑了'], 'bit+6 fans+2 fun+1'], ['（照老师教的跳）', ['#一个动作都没出错'], 'bit+3']] }],
   乐: [
-    { str: 1, l: ['#坐下来才发现手是冰的'], o: [['（搓搓手）', ['#他搓了两下手，下面有人喊加油'], 'bit+4'], ['（直接开始）', ['#第一个音弹得有点轻，后面就好了'], 'bit+4'], ['（先试一个音）', ['#音是准的，他放心了一点'], 'bit+5']] },
-    { l: ['#平时老弹错的那个地方要到了'], o: [['（弹慢一点点）', ['#没弹错！他自己先松了一口气'], 'bit+6'], ['（不看手）', ['#练太多遍了，不看也能弹对'], 'bit+9', 'ins>=45'], ['（错了也接着弹）', ['#错了一个音，但是没停下来', '#后来没几个人听出来'], 'bit+3']] },
+    { no: 1, str: 1, l: ['#坐下来才发现手是冰的'], o: [['（搓搓手）', ['#他搓了两下手，下面有人喊加油'], 'bit+4'], ['（直接开始）', ['#第一个音弹得有点轻，后面就好了'], 'bit+4'], ['（先试一个音）', ['#音是准的，他放心了一点'], 'bit+5']] },
+    { no: 1, l: ['#平时老弹错的那个地方要到了'], o: [['（弹慢一点点）', ['#没弹错！他自己先松了一口气'], 'bit+6'], ['（不看手）', ['#练太多遍了，不看也能弹对'], 'bit+9', 'ins>=45'], ['（错了也接着弹）', ['#错了一个音，但是没停下来', '#后来没几个人听出来'], 'bit+3']] },
     { l: ['#边弹边唱，到副歌手有点跟不上了'], o: [['（先顾着唱）', ['#手上弹得简单了一点，歌没断'], 'bit+5'], ['（先顾着手）', ['#歌词少唱了两个字'], 'bit+3'], ['（两个都要）', ['#乱了一小会儿，自己又对回来了'], 'bit+4 ins+1']] },
-    { str: 1, l: ['#弹完最后一个音了'], o: [['（等声音完全没了再站起来）', ['#台下安静了一会儿才开始鼓掌'], 'bit+6'], ['（马上站起来鞠躬）', ['#膝盖撞到琴了，咚的一声'], 'bit+3 fans+1'], ['（回头看看大家）', ['#大家都在对他笑'], 'bit+4 mood+3']] },
-    { l: ['#刚开始，两边弹的速度不太一样'], o: [['（听对方的）', ['#跟上了，后面就顺了'], 'bit+6'], ['（用脚打拍子）', ['#大家都看着他的脚，慢慢就齐了'], 'bit+6'], ['（先停下来重新开始）', ['瑞|不好意思，我们重新来一次～', '#台下都给他们鼓掌'], 'bit+3 rep+1']] },
-    { drum: 1, l: ['#架子鼓在最后面，瑞瑞被前面的人挡住了一半'], o: [['（坐直一点）', ['#终于露出来一个脑袋，下面喊得更大声了'], 'bit+5 fans+2'], ['（打重一点）', ['#看不见人也听得出来是他在打'], 'bit+6'], ['（把鼓棒举起来）', ['#鼓棒举起来转了一圈，还没掉'], 'bit+6 fans+2']] }],
+    { no: 1, str: 1, l: ['#弹完最后一个音了'], o: [['（等声音完全没了再站起来）', ['#台下安静了一会儿才开始鼓掌'], 'bit+6'], ['（马上站起来鞠躬）', ['#膝盖撞到琴了，咚的一声'], 'bit+3 fans+1'], ['（回头看看大家）', ['#大家都在对他笑'], 'bit+4 mood+3']] },
+    { two: 1, l: ['#刚开始，两边弹的速度不太一样'], o: [['（听对方的）', ['#跟上了，后面就顺了'], 'bit+6'], ['（用脚打拍子）', ['#大家都看着他的脚，慢慢就齐了'], 'bit+6'], ['（先停下来重新开始）', ['瑞|不好意思，我们重新来一次～', '#台下都给他们鼓掌'], 'bit+3 rep+1']] },
+    { drum: 1, l: ['#架子鼓在最后面，瑞瑞被前面的人挡住了一半'], o: [['（坐直一点）', ['#终于露出来一个脑袋，下面喊得更大声了'], 'bit+5 fans+2'], ['（打重一点）', ['#看不见人也听得出来是他在打'], 'bit+6'], ['（把鼓棒举起来）', ['#鼓棒举起来转了一圈，还没掉'], 'bit+6 fans+2']] },
+    { l: ['#演到一半，台上的灯突然全灭了'], o: [['（接着弹）', ['#台下的荧光棒全都举起来给他们照着，过了一会儿灯才亮'], 'bit+8 fans+3'], ['（先停一下）', ['#台下一起喊不要怕，灯一亮大家又接着演了'], 'bit+4 mood+3'], ['（对着话筒说话）', ['瑞|大家还在吗？', '#台下喊得好大声，在！'], 'bit+6 fans+2 say+1']] },
+    { ins: '吉他', l: ['#弹着弹着吉他突然没声音了，瑞瑞低头一看，是线掉了'], o: [['（自己插回去）', ['#插好以后刚好赶上副歌'], 'bit+7'], ['（先用唱的）', ['#瑞瑞接着唱，工作人员跑上来帮他把线插好了'], 'bit+6'], ['（指一指地上的线）', ['#台下的人也跟着指，工作人员一下就看到了'], 'bit+5 fans+2']] }],
   演: [
-    { l: ['#又唱又跳，到第二段就开始喘了'], o: [['（换气换得快一点）', ['#唱得还是很稳'], 'bit+7', 'fit>=60'], ['（这句让台下唱）', ['#他把话筒一伸，下面的人全都会唱'], 'bit+6 fans+2'], ['（动作收一点）', ['#唱是唱稳了'], 'bit+4']] },
-    { l: ['#走位的时候，有人站到他的位置上了'], o: [['（跟他换）', ['#两个人看了对方一眼，干脆把位置换了'], 'bit+7'], ['（轻轻推一下）', ['#那个人哦了一声，话筒全收进去了'], 'bit+4 fun+1'], ['（挤在一起）', ['#一个位置站了两个人，看着还挺热闹'], 'bit+4 mood+3']] },
+    { no: 1, l: ['#又唱又跳，到第二段就开始喘了'], o: [['（换气换得快一点）', ['#唱得还是很稳'], 'bit+7', 'fit>=60'], ['（这句让台下唱）', ['#他把话筒一伸，下面的人全都会唱'], 'bit+6 fans+2'], ['（动作收一点）', ['#唱是唱稳了'], 'bit+4']] },
+    { two: 1, l: ['#走位的时候，有人站到他的位置上了'], o: [['（跟他换）', ['#两个人看了对方一眼，干脆把位置换了'], 'bit+7'], ['（轻轻推一下）', ['#那个人哦了一声，话筒全收进去了'], 'bit+4 fun+1'], ['（挤在一起）', ['#一个位置站了两个人，看着还挺热闹'], 'bit+4 mood+3']] },
     { l: ['#副歌的时候要跟台下互动'], o: [['（比心）', ['#一比完台下就尖叫了，他自己耳朵都红了'], 'bit+5 fans+3'], ['（wink）', ['#结果两只眼睛一起闭上了', '#台下笑得比刚才还大声'], 'bit+5 fans+4 fun+1'], ['（指最后一排）', ['#最后一排全都站起来了'], 'bit+6 fans+2']] },
     { l: ['#彩带提前喷了，掉了他一头'], o: [['（唱进去）', ['#一张嘴吃进去一片，他吐出来接着唱'], 'bit+5 fans+3'], ['（抓一把往上撒）', ['#看起来就像排练过一样'], 'bit+8'], ['（甩头）', ['#没甩掉，后面半首歌头上一直挂着一条'], 'bit+4 mood+4']] }],
+};
+/* 没出状况的舞台：演完就过，不用选 */
+const STAGED = {
+  唱: { hi: [['#瑞瑞一开口，后排就有人在问旁边的人这是谁'], ['#第二段副歌台下也跟着唱，声音比音响还大'], ['#前排有个妈咪本来在录视频，后来手机都放下来了，光顾着听'], ['{x}|你刚刚那句高音吓我一跳', '瑞|是不好听的那种吓吗', '{x}|是好听的那种！'], ['#{X}唱和声的时候一直看着瑞瑞，两个人同时收了尾音', '瑞笑|我们刚刚好齐呀！'], ['#唱完最后一句，台下有人大声喊了一句张函瑞好棒', '瑞笑|谢谢！']],
+    lo: [['#有一句瑞瑞进早了，他吐了一下舌头，接着往下唱'], ['瑞|我刚刚第二段少唱了一个字', '{x}|我站你旁边都没听出来'], ['#刚开始瑞瑞有点紧张，声音小小的，到副歌才放开']] },
+  跳: { hi: [['#音乐一停，瑞瑞和{X}刚好停在同一个姿势上', '{x}笑|齐了齐了！'], ['#跳到一半台下喊得太大声，都快听不见鼓点了'], ['#瑞瑞下了台就一屁股坐在地上', '瑞|呼……我的腿还在跳'], ['{x}|最后那个转身我们是不是没撞到', '瑞笑|没有撞！练了两个星期终于没有撞！'], ['#跳得太用力，瑞瑞头上的夹子飞出去了，台下好几个人一起喊，夹子夹子！', '瑞笑|等一下我再来捡！']],
+    lo: [['#转身的时候瑞瑞跟{X}撞了一下肩膀，两个人笑了笑接着跳'], ['#有个动作瑞瑞慢了半拍，后面就跳得特别认真'], ['瑞|我刚刚是不是跳错方向了', '#后台的老师说错了一下下，马上就转回来了']] },
+  乐: { hi: [['#最后一个音还没停，台下就开始鼓掌了'], ['#{X}弹得整个人都在晃，瑞瑞差点看笑了'], ['{x}|我刚刚一直看你，你怎么不看我', '瑞|我在看我的手呀，我怕弄错'], ['#到了瑞瑞一个人的那段，灯突然全打在他身上，他自己都吓了一跳', '#不过手上一个音都没有错']],
+    lo: [['#开头两边有点对不上，过了几句才合到一起'], ['瑞|我刚刚错了一个音', '{x}|我错了两个，你赢了'], ['#瑞瑞太小心了，前面半首声音都轻轻的']] },
+  演: { hi: [['#瑞瑞跑到舞台左边挥手，右边的人就喊，这边这边！', '#他又赶紧跑到右边去了'], ['#副歌的时候{X}跑过来搭瑞瑞的肩膀，台下叫得好大声'], ['#下台的时候{X}还在唱刚才那首歌', '瑞|唱完啦，可以停了', '{x}|停不下来啊'], ['瑞|妈咪，我刚刚边跳边唱，一个音都没有跑！', '#他的衣服都湿透了，还在那儿蹦'], ['#唱到最后一段，台下的灯牌都跟着他们一起晃']],
+    lo: [['#跳到后面气不够了，有一句是台下帮瑞瑞唱完的'], ['#瑞瑞走反了，跟{X}面对面愣了一下，赶紧往回走'], ['#耳朵上的麦戴歪了，声音一下大一下小，后来才弄好']] },
+  师兄: [['#唱完师兄伸手过来跟他击掌，瑞瑞踮着脚才够到'], ['#下台的时候师兄说，下次还一起', '瑞笑|真的吗！说好了哦！'], ['#轮到瑞瑞的时候，师兄往旁边让了一步，把中间留给他了', '#瑞瑞接上去，一句都没有唱早'], ['#鞠躬的时候瑞瑞弯得特别低，师兄都站直了，他还在下面']],
 };
 /* 舞台之间，后台 */
 const BACK = [
@@ -3731,6 +3749,7 @@ const COVER = {
 };
 /* 拍照换了三种拍法以后要说的 */
 const WAYSAY = { self: ['自拍角度终于学会了', '手机举得好高 我看到天花板了', '自拍怎么还拍到别人的手'], staff: ['工作人员加鸡腿', '这个光 拍照的人是懂的', '原图直出吧这是'], mate: ['{X}拍的 怪不得笑成这样', '他给{X}拍的那张好认真', '互相拍的都比自己拍的好看'] };
+const STAFFS = [['#工作人员蹲在地上拍，说这样显得腿长', '瑞|真的吗，那你再蹲低一点嘛'], ['#工作人员举着反光板，瑞瑞被照得眼睛都睁不开了', '瑞|好亮呀！我看不见你啦'], ['#工作人员翻着相机说，这张可以，这张也可以', '瑞笑|我看看我看看！'], ['#工作人员让他随便动一动，瑞瑞就在那儿转圈', '#转到第三圈有点晕，自己先笑了'], ['#工作人员说，手不知道放哪里就插口袋', '瑞|可是我这件没有口袋呀'], ['#拍完工作人员说辛苦啦，瑞瑞也跟着鞠了个躬', '瑞|你也辛苦啦！'], ['#工作人员让瑞瑞看左边，瑞瑞看了右边', '瑞笑|哎呀，我左右搞反啦'], ['#风把头发吹乱了，工作人员跑过来帮他理了一下', '瑞|谢谢！现在好看了吗'], ['#工作人员说最后一张，结果又拍了十几张', '瑞|你刚刚就说是最后一张啦！'], ['#拍到一半，工作人员的相机没电了', '瑞|那我先去喝口水，你慢慢换'], ['#工作人员在镜头后面学小猫叫，想逗瑞瑞笑', '瑞笑|一点都不像，国咪不是这样叫的']];
 const SHOTSAY = { 桂: ['瑞|你别照镜子啦，看我这里', '桂|我在找哪边最帅噻'], 奇: ['瑞|奇奇你动太快了，拍出来都是糊的', '奇|再来再来！'], 橹: ['瑞|橹橹你笑一个嘛', '橹|我在笑啊，你看不出来吗'], 恒: ['瑞|三，二，一！', '恒|等一下，你数三的时候我已经笑完了'], 文: ['瑞|文文你放松一点嘛', '文|我现在很放松啊', '#他站得笔直，像在拍证件照'], 罕: ['瑞|你能不能正常一点呀', '罕|我平时就是这样的啊'], 铭: ['铭|把我拍高一点！', '#瑞瑞蹲在地上给他拍的'] };
 /* 山里那顿饭还差点什么 */
 Object.assign(TOUR, { norice: ['#没有买油，菜全都粘在锅上，大家只好刮着吃', '橹|这个叫锅巴'], snack: ['#一大袋零食十分钟就吃完了', '罕|那我们晚饭吃什么', '#大家都看着那个空袋子不说话'], full: ['#八个碗全都吃空了，一点都没剩下', '铭|这是我吃过最好吃的饭！', '罕|那是因为你走了三公里山路'], mid: ['#味道有点奇怪，但是大家都吃了第二碗', '恒|这个是甜的还是咸的啊', '桂|吃你的饭嘛'] });
@@ -4574,13 +4593,14 @@ const STEP = {
     clear(); const mul = S.set.length === 1 ? 1.4 : 1, who = new Set(); for (const j of on) { const s = S.set[j]; s.p = clamp(s.p + (20 + S.mood / 20 + S.fit / 25) * mul, 0, 100); s.who.forEach(y => who.add(y)); } const s = S.set[on[0]];
     setSc(i === 2 ? 'stage' : s.k === '乐' ? 'vocal' : 'room', ['瑞', ...s.who], { pose: poses(s.k, ['瑞', ...s.who]) }); tag(T); box(line(`瑞${s.p > 70 ? '笑' : ''}|${s.p > 75 ? nw('排3', REHSAY.hi) : s.p > 45 ? nw('排2', REHSAY.mid) : nw('排1', REHSAY.lo)}`)); pop(apply([...who].map(y => `${y}+2`).join(' ') + ' mood-3')); await tap(); tag(''); clear();
   },
-  show() { const n = S.set?.length || 0, q = [['all', 0]]; for (let i = 0; i < n; i++) { q.push(['stage', i]); if (i < n - 1) q.push(['backst']); } if (S.m === 18 && S.ank) q.push(['ankshow']); q.push(['all', 1], ['showres']); S.q.splice(S.i + 1, 0, ...q); },
+  show() { const n = S.set?.length || 0, q = [['all', 0]]; for (let i = 0; i < n; i++) { q.push(['stage', i]); if (n > 1 && i === Math.floor((n - 1) / 2)) q.push(['backst']); } if (S.m === 18 && S.ank) q.push(['ankshow']); q.push(['all', 1], ['showres']); S.q.splice(S.i + 1, 0, ...q); },
   all(i) { dms = !!i; const F = S.full ||= deal(q => q.p === 8, 2).map(s => s.n); return play(ALL[S.m][i], { title: mo() === 11 && !i ? NODE[S.m].name : `《${F[i]}》`, crowd: false, pose: i ? Object.fromEntries(PIDS.map(x => [x, 'cheer'])) : undefined }).then(() => { dms = false; }); },
   backst() { const L = BACK.filter(x => fit2(x) && !seen(x.id) && ![...x.w].some(cold)), x = any(pref(L)); if (!x) return; mark(x.id); return play({ bg: 'back', ...x }, { title: '后台' }); },
   async stage(i) {
     const s = S.set[i], f0 = S.set.findIndex(q => q.t === 'duo'), key = f0 < 0 ? 0 : f0; S.node = { n: s.n, k: s.k, who: s.who[0], all: s.who, f: 1 }; if (i === key) await STEP.perform();
-    const b = await onstage(s.k, s.n, s.who, 1), sk = { 唱: S.vo * .85 + S.st * .25, 跳: S.da * .75 + S.fit * .15 + S.st * .2, 演: S.vo * .4 + S.da * .45 + S.st * .25, 乐: S.vo * .5 + S.ins * .45 + S.st * .15 }[s.k], r = s.who.length ? { a: s.who.reduce((t, y) => t + rel(y).a, 0) / s.who.length } : 0;
-    const v = .42 * clamp(sk / ({ 6: 74, 11: 92, 18: 116, 23: 132 }[S.m]), .5, 1.3) + .42 * s.p / 100 + .08 * S.mood / 100 + b / 110 + (r ? Math.min(100, r.a) / 1500 : .02) - Math.max(0, i - 1) * .04 * (1 - S.fit / 170); s.v = v; s.tier = v >= .8 ? 'hi' : v >= .62 ? 'mid' : 'lo';
+    if (S.odd?.[0] !== S.m) S.odd = [S.m, i + Math.floor(Math.random() * (S.set.length - i))]; const jolt = S.odd[1] === i, b = jolt ? await onstage(s.k, s.n, s.who, 1) : 6; /* 一场只出一次状况 */
+    const sk = { 唱: S.vo * .85 + S.st * .25, 跳: S.da * .75 + S.fit * .15 + S.st * .2, 演: S.vo * .4 + S.da * .45 + S.st * .25, 乐: S.vo * .5 + S.ins * .45 + S.st * .15 }[s.k], r = s.who.length ? { a: s.who.reduce((t, y) => t + rel(y).a, 0) / s.who.length } : 0;
+    const v = .42 * clamp(sk / ({ 6: 74, 11: 92, 18: 116, 23: 132 }[S.m]), .5, 1.3) + .42 * s.p / 100 + .08 * S.mood / 100 + b / 110 + (r ? Math.min(100, r.a) / 1500 : .02) - Math.max(0, i - 1) * .04 * (1 - S.fit / 170); s.v = v; s.tier = v >= .8 ? 'hi' : v >= .62 ? 'mid' : 'lo'; if (!jolt) await smooth(s);
     pop(apply(`fans+${{ hi: 11, mid: 7, lo: 3 }[s.tier]} st+4 ${s.who.map(y => y + '+3').join(' ')}`)); if (s.tier === 'hi') chime(); for (const y of s.who) { rel(y).h += s.tier === 'hi' ? 12 : 6; S.far[y] = S.m; }
   },
   async showres() {
@@ -4656,10 +4676,10 @@ Object.assign(STEP, {
   },
   /* 拍照：换妆造；自拍、工作人员拍、队友互拍，想拍几种拍几种；最后挑几张发 */
   async photo(bd) {
-    const me = running, LK = bd ? BDLOOKS : LOOKS, roll = o => { const L = LK.filter(q => q !== o && !(S.used.妆 || []).includes(q[0])); return any(L.length ? L : LK.filter(q => q !== o)); }, W = [['self', '自拍'], ['staff', '工作人员拍'], ['mate', '队友互拍']], PL = mixUp(PLACES).slice(0, 3); let who = best().find(y => !cold(y)) || '文', lk = roll(), on = [any(['self', 'staff', 'mate'])], pl = 0; setSc('back', null);
-    for (;;) { const a = await wait(panel(bd ? '生日照' : '拍照', `<div class="two endp fit"><button class="big" id="look" data-k="lk" aria-label="换一套">${P('瑞', { wear: lk[1], ex: '笑' })}</button><div><p class="gain">${lk[0]}</p><div class="chips">${PL.map((q, i) => `<button id="l${i}" data-k="l${i}" class="${pl === i ? 'on' : ''}">${q[1]}</button>`).join('')}</div><div class="chips ways">${W.map(([k, t], i) => `<button id="w${i}" data-k="w${i}" class="${on.includes(k) ? 'on' : ''}" aria-pressed="${on.includes(k)}">${t}</button>`).join('')}</div></div></div>${on.includes('mate') ? `<div class="chips whom">${MATES.map(y => `<button id="p${y}" data-k="p${y}" class="${who === y ? 'on' : ''}" ${cold(y) ? 'disabled' : ''}>${nm(y)}</button>`).join('')}</div>` : ''}`, `<button class="bt w" id="re" data-k="re">换一套</button><button class="bt r" id="ok" data-k="ok" ${on.length ? '' : 'disabled'}>开拍</button>`, 'mid', 0)); if (a === 'ok') break; if (a === 're' || a === 'lk') lk = roll(lk); else if (a[0] === 'w') { const k = W[+a[1]][0]; on = on.includes(k) ? on.filter(x => x !== k) : W.map(q => q[0]).filter(x => x === k || on.includes(x)); } else if (a[0] === 'p') who = a[1]; else pl = +a[1]; }
+    const me = running, LK = bd ? BDLOOKS : LOOKS, roll = o => { const L = LK.filter(q => q !== o && !(S.used.妆 || []).includes(q[0])); return any(L.length ? L : LK.filter(q => q !== o)); }, W = [['self', '自拍'], ['staff', '工作人员拍'], ['mate', '队友互拍']], PL = mixUp(PLACES).slice(0, 3); let who = best().find(y => !cold(y)) || '文', lk = roll(), on = bd ? ['self', 'staff', 'mate'] : ['staff'], pl = 0; setSc('back', null);
+    for (;;) { const a = await wait(panel(bd ? '生日照' : '拍照', `<div class="two endp fit"><button class="big" id="look" data-k="lk" aria-label="换一套">${P('瑞', { wear: lk[1], ex: '笑' })}</button><div><p class="gain">${lk[0]}</p><div class="chips">${PL.map((q, i) => `<button id="l${i}" data-k="l${i}" class="${pl === i ? 'on' : ''}">${q[1]}</button>`).join('')}</div><div class="chips ways">${W.map(([k, t], i) => `<button id="w${i}" data-k="w${i}" class="${on.includes(k) ? 'on' : ''}" aria-pressed="${on.includes(k)}">${t}</button>`).join('')}</div></div></div>${on.includes('mate') ? `<div class="chips whom">${MATES.map(y => `<button id="p${y}" data-k="p${y}" class="${who === y ? 'on' : ''}" ${cold(y) ? 'disabled' : ''}>${nm(y)}</button>`).join('')}</div>` : ''}`, `<button class="bt w" id="re" data-k="re">换一套</button><button class="bt r" id="ok" data-k="ok" ${on.length ? '' : 'disabled'}>开拍</button>`, 'mid', 0)); if (a === 'ok') break; if (a === 're' || a === 'lk') lk = roll(lk); else if (a[0] === 'w') { const k = W[+a[1]][0]; on = !on.includes(k) ? W.map(q => q[0]).filter(x => x === k || on.includes(x)) : on.length > 1 ? on.filter(x => x !== k) : on; } /* 至少留一种 */ else if (a[0] === 'p') who = a[1]; else pl = +a[1]; }
     (S.used.妆 ||= []).push(lk[0]); if (S.used.妆.length > 6) S.used.妆.shift(); const G3 = [], n = on.length > 1 ? 2 : 3;
-    for (const k of on) { WEARS = lk[1]; G3.push(...await shutter(PL[pl][2], k, who, n)); if (me !== running) return; if (k === 'mate') { for (const t of nw('互拍' + who, SHOTS[who])) { box(line(t)); await tap(); } clear(); WEARS = lk[1]; G3.push(...await shutter(PL[pl][2], 'mate', who, on.length > 1 ? 1 : 2, who)); if (me !== running) return; } }
+    for (const k of on) { WEARS = lk[1]; G3.push(...await shutter(PL[pl][2], k, who, n)); if (me !== running) return; if (k === 'staff') { for (const t of nw('工拍', STAFFS)) { box(line(t)); await tap(); } clear(); } if (k === 'mate') { for (const t of nw('互拍' + who, SHOTS[who])) { box(line(t)); await tap(); } clear(); WEARS = lk[1]; G3.push(...await shutter(PL[pl][2], 'mate', who, on.length > 1 ? 1 : 2, who)); if (me !== running) return; } }
     let c = []; setSc('back', null); for (;;) { const a = await wait(panel('发哪几张', `<div class="pol ${G3.length > 3 ? 'many' : ''}">${G3.map((q, j) => `<button class="${c.includes(j) ? 'on' : ''}" id="g${j}" data-k="s${j}" aria-label="第${j + 1}张" aria-pressed="${c.includes(j)}"><img alt="" src="${q.img}"></button>`).join('')}</div>`, `<button class="bt r" id="ok" data-k="ok" ${c.length ? '' : 'disabled'}>${c.length ? `发 ${c.length} 张` : '挑几张'}</button>`, 'mid', 0)); if (a === 'ok') break; const j = +a[1]; c = c.includes(j) ? c.filter(x => x !== j) : [...c, j].slice(-3); }
     const Q = c.map(j => G3[j]), val = q => ({ 笑: 9, 惊: 9, '': 8, 气: 8, '。': 7, 困: 4 }[q.ex]) + (q.by ? 2 : 0) + (q.of !== '瑞' ? -1 : 0), top = [...Q].sort((a, b) => val(b) - val(a))[0], slp = Q.find(q => q.of === '瑞' && q.ex === '困'), meme = slp && odds(.35), q = meme ? slp : top, by = Q.find(z => z.by)?.by, ways = [...new Set(Q.map(z => z.way))], ma = ways.includes('mate'), pt = (meme ? 15 : val(top)) + (Q.length - 1) * 2 + (ways.length - 1) + (bd ? 4 : 0);
     const cm = [any(PHOSAY[q.ex]), by ? sub(any(PHOSAY.旁), { X: nm(by) }) : sub(any(PHOSAY.妆), { L: lk[0] }), sub(any(WAYSAY[ma ? 'mate' : any(ways)]), { X: nm(who) }), any(PHOSAY[Q.at(-1).ex])].filter((t, i, a) => a.indexOf(t) === i).slice(0, 3), out = apply(`fans+${pt} st+3 mood+3 ${ma || on.includes('mate') ? `${who}+5 heat${who}+${ma ? 6 : 2}` : ''} ${by && by !== who ? `${by}+2 heat${by}+5` : ''}`); if (on.includes('mate')) S.far[who] = S.m; if (meme) S.gos.push([S.m, '张函瑞 闭眼照']);
@@ -4780,15 +4800,38 @@ async function anni2(k) {
   S.gos.push([S.m, '两周年快乐']); await play({ bg: 'room', cast: ALL7, l: [...ANNI2.b, ...song, ...ANNI2.crack, ...ANNI2.sing], o: ANNI2.o }, { title: `《${S.lyn}》`, prop: '夜里', crowd: false, pose: { 瑞: 'sing' }, quiet: true });
 }
 const flash = () => { if (still) return; const f = document.createElement('div'); f.className = 'fl'; f.onanimationend = () => f.remove(); $('#fx').after(f); pluck(HZ.C5, 0, .07, .02); pluck(HZ.G4, .07, .1, .02); };
+/* 自拍：手机举在手上，从斜上方往下拍。脸离镜头近所以大，身子远所以小，举手机的那只手伸到画面角上 */
+const AIMS = [{ r: -.15, x: 158, y: 176, k: 1, hand: -1 }, { r: .19, x: 140, y: 178, k: 1, hand: 1 }, { r: -.26, x: 166, y: 178, k: 1.16, hand: -1 }, { r: .09, x: 146, y: 180, k: 1.24, hand: 1 }]; // x、y 是眼睛中间落在画面哪里
+function selfPic(q, room, A, ex, wear, by, t) {
+  const c = pet('瑞', { ex, wear, f: Math.floor(t * 3) % 4 }), hat = /beanie|cap|party|crown|bunny|berry|beret|bucket|sailor|bear|rain/.test(wear) ? 16 : 0, sw = still ? 0 : Math.sin(t * 1.4) * .02; q.imageSmoothingEnabled = false; q.save(); q.translate(150, 150); q.rotate(A.r + sw); q.drawImage(room, -225, -225, 450, 450);
+  if (by) { const s = -A.hand; q.save(); q.translate((s > 0 ? 100 : -100), 150); q.rotate(s * -.12); drawPet(q, by, { ex: '笑', pose: 'cheer' }, 0, 0, 2.05, t, 1); q.restore(); }
+  const Y0 = 22, Y1 = 121, st = 1.25, at = v => { const u = (v - Y0) / (Y1 - Y0); return 3.3 - 1.05 * u ** 2.4; }, big = hat ? .92 : 1; // 越往下越小
+  q.restore(); q.save(); q.translate(A.x, A.y + hat); q.rotate(A.r + sw); q.scale(A.k * big, A.k * big); let y = 0; for (let v = Y0; v < 93; v += st) y -= st * at(v) * .92; for (let v = Y0; v < Y1; v += st) { const k = at(v), h = st * k * .92; q.drawImage(c, 0, v * 2, 264, st * 2, -66 * k, y, 132 * k, h + .7); y += h; }
+  q.translate(0, y - 26); q.fillStyle = '#1c1a20'; // 举着手机的那只手：短短的，越靠近镜头越大
+  const h = A.hand, n = 40, E = [[5, '#1c1a20'], [0, '#fdfdff'], [-1, '#e3e3ee']]; for (const [o, col] of E) { q.fillStyle = col; for (let i = o > 0 ? 0 : 1; i < n; i++) { const u = i / 16, m = 7 + 7 * u ** 1.2, cy = 1 + 15 * u ** 1.3, x = h * (27 + i * 4), g = z => Math.round(z / 3.35) * 3.35; q.fillRect(x - 2.3, o < 0 ? g(cy + m * .45) : g(cy - m - o), 4.8, o < 0 ? g(m * .55) : g(m * 2 + o * 2)); } }
+  q.restore();
+}
+async function selfie(bg, N3) {
+  const me = running, R = [], pals = mixUp(MATES.filter(x => !cold(x))).slice(0, 2), big = mk(1536, 1104), sm = mk(75, 75), room = mk(300, 300); setSc(bg, null); cast = []; paint(big.getContext('2d'), bg, 3, null, {}, []); { const q = sm.getContext('2d'); q.drawImage(big, rd(180, 640), 130, 720, 720, 0, 0, 75, 75); const z = room.getContext('2d'); z.imageSmoothingEnabled = false; z.drawImage(sm, 0, 0, 300, 300); }
+  tag('自拍'); ui.innerHTML = `<div class="sfv"><canvas width="300" height="300" role="img" aria-label="手机里的瑞瑞"></canvas></div><div class="lo"><button class="bt r" id="cam">咔嚓</button><p class="cnt" id="cnt" aria-live="polite">${N3 > 1 ? `0/${N3}` : ''}</p></div>`; fit(); look = null;
+  const cv1 = $('.sfv canvas'), q = cv1.getContext('2d'), P4 = mixUp(AIMS); let a = 0, ex = '', by = null, t1 = 0, t2 = performance.now() + 1500, bye = performance.now() + 420, was = 0; const wear = WEARS;
+  return new Promise(done => {
+    const fr = now => { if (!cv1.isConnected || me !== running) return; requestAnimationFrame(fr); if (now - was < 50) return; was = now;
+      if (now > t1) { const o = ex; do ex = any(['笑', '笑', '笑', '惊', '', '', '气', '。', '困']); while (ex === o); t1 = now + rd(620, 1100) * (ex === '困' ? .7 : 1); }
+      if (now > t2) { by = by ? null : any(pals) || null; t2 = now + (by ? 1700 : rd(1300, 2600)); } selfPic(q, room, P4[a % 4], ex, wear, by, now / 1000); }; requestAnimationFrame(fr);
+    $('#cam').onclick = e => { e.stopPropagation(); if (R.length >= N3 || performance.now() < bye) return; bye = performance.now() + 380; selfPic(q, room, P4[a % 4], ex, wear, by, performance.now() / 1000); R.push({ img: cv1.toDataURL('image/jpeg', .9), ex, by: by || undefined, way: 'self', of: '瑞' }); flash(); if (N3 > 1) $('#cnt').textContent = `${R.length}/${N3}`; if (R.length < N3) a++; else hold(700).then(() => { if (me === running) { tag(''); clear(); cast = null; done(R); } }); };
+  });
+}
 /* 取景：表情一直在变，按三次 */
 async function shutter(bg, way, who, N3 = 3, of = '瑞') { // way：self 自拍 staff 工作人员 mate 队友。of 是被拍的人
-  const me = running, self = way === 'self', hold1 = way !== 'mate' ? null : of === '瑞' ? who : '瑞', by = mixUp(MATES.filter(x => x !== who && !cold(x))).slice(0, 2), R = [], w = self ? 42 : 58; setSc(bg, hold1 ? [of, hold1, ...by.slice(0, 1)] : ['瑞', ...by], { crowd: false }); if (of !== '瑞') cast.mid = 1; const r = cast.find(a => a.id === of); Object.assign(r, { x: 128, y: 126, path: null, pose: 'stand', flip: 0 }); const ot = cast.filter(a => a !== r); ot.forEach((a, i) => { a.x = a.hx = i ? 40 : 212; a.y = a.hy = 118 + i * 4; a.path = null; if (a.id === hold1) { a.pose = 'phone'; a.y = a.hy = 138; } });
-  tag(self ? '自拍' : hold1 ? `${nm(hold1)}拍${nm(of)}` : '工作人员来拍'); ui.innerHTML = `<div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="lo"><button class="bt r" id="cam">咔嚓</button><p class="cnt" id="cnt" aria-live="polite">${N3 > 1 ? `0/${N3}` : ''}</p></div>`; fit(); look = null; let ex = '', t1 = 0, tb = performance.now() + 1800, bomb = null, bye = performance.now() + 420; // 新场景画出来以后才能按
+  if (way === 'self') return selfie(bg, N3);
+  const me = running, hold1 = way !== 'mate' ? null : of === '瑞' ? who : '瑞', by = mixUp(MATES.filter(x => x !== who && !cold(x))).slice(0, 2), R = [], w = 58; setSc(bg, hold1 ? [of, hold1, ...by.slice(0, 1)] : ['瑞', ...by], { crowd: false }); if (of !== '瑞') cast.mid = 1; const r = cast.find(a => a.id === of); Object.assign(r, { x: 128, y: 126, path: null, pose: 'stand', flip: 0 }); const ot = cast.filter(a => a !== r); ot.forEach((a, i) => { a.x = a.hx = i ? 40 : 212; a.y = a.hy = 118 + i * 4; a.path = null; if (a.id === hold1) { a.pose = 'phone'; a.y = a.hy = 138; } });
+  tag(hold1 ? `${nm(hold1)}拍${nm(of)}` : '工作人员来拍'); ui.innerHTML = `<div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="lo"><button class="bt r" id="cam">咔嚓</button><p class="cnt" id="cnt" aria-live="polite">${N3 > 1 ? `0/${N3}` : ''}</p></div>`; fit(); look = null; let ex = '', t1 = 0, tb = performance.now() + 1800, bomb = null, bye = performance.now() + 420; // 新场景画出来以后才能按
   return new Promise(done => {
     const vf = $('.vf'), fr = now => {
       if (!vf.isConnected || me !== running) return; const s = w * sca; vf.style.width = vf.style.height = s + 'px'; vf.style.transform = `translate(${gw0 / 2 + (r.x - cam) * sca - s / 2}px,${clamp(r.y - 16 - w * .54, 0, SH - w) * sca - oy}px)`;
       if (now > t1) { const was = ex; do ex = any(['笑', '笑', '笑', '惊', '', '', '气', '。', '困', '困']); while (ex === was); r.ex = ex; t1 = now + rd(560, 1050) * (ex === '困' ? .7 : 1); if (hold1 && hold1 !== '瑞' && odds(.3)) bub = [{ id: who, t: any(LENS[who]), end: now + 1500 }]; }
-      if (now > tb) { if (bomb) { bomb.x = bomb.hx; bomb.y = bomb.hy; bomb.ex = ''; bomb.pose = 'stand'; bomb = null; tb = now + rd(1500, 3200); } else { const L = ot.filter(a => a.id !== hold1); if (L.length) { bomb = any(L); bomb.x = r.x + (bomb.hx < 128 ? -1 : 1) * (self ? 17 : 22); bomb.y = 118; bomb.ex = '笑'; bomb.pose = odds(.5) ? 'cheer' : 'stand'; } tb = now + 1500; } }
+      if (now > tb) { if (bomb) { bomb.x = bomb.hx; bomb.y = bomb.hy; bomb.ex = ''; bomb.pose = 'stand'; bomb = null; tb = now + rd(1500, 3200); } else { const L = ot.filter(a => a.id !== hold1); if (L.length) { bomb = any(L); bomb.x = r.x + (bomb.hx < 128 ? -1 : 1) * 22; bomb.y = 118; bomb.ex = '笑'; bomb.pose = odds(.5) ? 'cheer' : 'stand'; } tb = now + 1500; } }
       requestAnimationFrame(fr);
     }; requestAnimationFrame(fr);
     $('#cam').onclick = e => { e.stopPropagation(); if (R.length >= N3 || performance.now() < bye) return; bye = performance.now() + 380; R.push({ img: snap(of, w), ex, by: bomb?.id, way, of }); flash(); if (N3 > 1) $('#cnt').textContent = `${R.length}/${N3}`; if (R.length === N3) hold(700).then(() => { if (me === running) { tag(''); bub = []; clear(); done(R); } }); };
@@ -4810,8 +4853,12 @@ const poses = (k, ids) => { let d = 0; return Object.fromEntries(ids.map(y => { 
 const crew = () => { const k = S.node.k, ids = ['瑞', ...S.node.all || []], M = poses(k, ids), C = [...SCENES.stage.cast].sort((a, b) => Math.abs(a.x - 128) - Math.abs(b.x - 128)); return ids.map((id, i) => ({ ...C[i], id, pose: M[id] })); }; // 台上就站这首歌的人
 /* 在台上：出一个小状况，看他怎么接 */
 async function onstage(k, n, who, big) {
-  const B = big ? BIT : BITX, L = B[k].map((x, i) => [x, (big ? 'b' : 'x') + k + i]), dr = S.inst === '架子鼓', M = L.filter(q => (!q[0].ins || q[0].ins === S.inst) && (!q[0].sing || big || S.node.sing) && !(q[0].str && dr) && !(q[0].drum && !dr)), N = M.filter(q => !seen(q[1])), [x, id] = any(N.length ? N : M); mark(id); S.bit = 0; dms = !!big;
+  const B = big ? BIT : BITX, L = B[k].map((x, i) => [x, (big ? 'b' : 'x') + k + i]), dr = S.inst === '架子鼓', M = L.filter(q => !q[0].no && (!q[0].two || who.length) && (!q[0].ins || q[0].ins === S.inst) && (!q[0].sing || big || S.node.sing) && !(q[0].str && dr) && !(q[0].drum && !dr)), N = M.filter(q => !seen(q[1])), [x, id] = any(N.length ? N : M); mark(id); S.bit = 0; dms = !!big;
   await play({ bg: big ? 'stage' : 'exam', cast: who.join(''), ...x }, { title: `${!big && S.node.sub ? S.node.sub + '　' : ''}《${n}》`, crowd: !big, pose: poses(k, ['瑞', ...who]) }); dms = false; return S.bit;
+}
+async function smooth(s) { // 顺顺利利演完的舞台，不用选
+  const x = any(s.who), ok = s.tier === 'hi' || s.tier === 'mid' && odds(.65), sen = s.sen && !x, L = sen ? STAGED.师兄 : STAGED[s.k][ok ? 'hi' : 'lo'].filter(l => x || !/\{/.test(l.join('')));
+  dms = true; await play({ bg: 'stage', cast: s.who.join(''), l: nw(sen ? '台兄' : '台' + s.k + (ok ? 1 : 0), L) }, { title: `《${s.n}》`, crowd: false, vars: x ? { x, X: nm(x) } : {}, pose: poses(s.k, ['瑞', ...s.who]) }); dms = false;
 }
 async function hang(x, title, soft) {
   if (cold(x)) return thaw(x); const L = HANG[x].map((s, i) => ({ s, id: 'k' + x + i })).filter(o => !seen(o.id) && need(o.s.need)); if (L.length) { mark(L[0].id); return play({ bg: 'street', w: x, ...L[0].s }, { title }); } if (soft) return;
