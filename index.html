@@ -5645,25 +5645,30 @@ async function linkCloud() {
   } catch (e) {}
 }
 /* ---------- 声音 ---------- */
-let ac; const au = () => { try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running' && !document.hidden) ac.resume(); } catch (e) {} return ac; };
+let ac; const au = () => { try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running' && !document.hidden) ac.resume()?.catch?.(() => {}); } catch (e) {} return ac; };
+/* 总出口：放大以后压一下，不会爆音。苹果手机开着静音拨片的时候，网页声音默认是没有的，要说明这是在放音乐 */
+let bus; const mix = () => { if (!bus) { bus = ac.createDynamicsCompressor(); bus.threshold.value = -10; bus.knee.value = 6; bus.ratio.value = 12; bus.attack.value = .004; bus.release.value = .2; bus.connect(ac.destination); } return bus; };
+const sess = () => { try { if (navigator.audioSession) navigator.audioSession.type = store.bgm !== false || store.snd ? 'playback' : 'ambient'; } catch (e) {} };
 /* 音效：像拇指琴那样拨一下，都在 C 大调里，跟音乐不打架 */
 let out; function pluck(f, at = 0, len = .5, vol = .03) {
-  if (!store.snd || !au()) return; if (!out) { out = ac.createBiquadFilter(); out.type = 'lowpass'; out.frequency.value = 2600; out.connect(ac.destination); }
+  if (!store.snd || !au()) return; if (!out) { out = ac.createBiquadFilter(); out.type = 'lowpass'; out.frequency.value = 3200; const g = ac.createGain(); g.gain.value = 4; out.connect(g).connect(mix()); }
   const t = ac.currentTime + at + .005; for (const [k, v, l] of [[1, 1, 1], [2, .16, .5], [3.98, .05, .16]]) { const o = ac.createOscillator(), n = ac.createGain(); o.frequency.value = f * k; n.gain.setValueAtTime(.0001, t); n.gain.exponentialRampToValueAtTime(vol * v, t + .008); n.gain.exponentialRampToValueAtTime(.0001, t + len * l); o.connect(n).connect(out); o.start(t); o.stop(t + len * l + .02); }
 }
 const HZ = { G3: 196, C4: 261.6, D4: 293.7, E4: 329.6, G4: 392, A4: 440, C5: 523.3, D5: 587.3, E5: 659.3, G5: 784 };
 const click = () => pluck(HZ[any(['G4', 'A4', 'G4'])], 0, .16, .022), chime = () => ['C5', 'E5', 'G5'].forEach((k, i) => pluck(HZ[k], i * .13, 1.1, .026)), gain = () => ['E5', 'G5'].forEach((k, i) => pluck(HZ[k], .12 + i * .1, .7, .016)), drop1 = () => ['E4', 'C4'].forEach((k, i) => pluck(HZ[k], .12 + i * .15, .6, .02)), ding = () => ['G4', 'D5'].forEach((k, i) => pluck(HZ[k], i * .12, .8, .022));
 /* 音乐：bgm/ 里八首。换场景慢慢淡过去，回到同一首接着上次的地方放 */
-const BG = { cur: '', want: '', buf: {}, pos: {}, el: null, node: null, t: 0, k: 0 }, BVOL = .5;
+const BG = { cur: '', want: '', buf: {}, pos: {}, el: null, node: null, t: 0, k: 0 }, BVOL = 2;
 const bgOff = (s = 1.4) => { const n = BG.node; clearTimeout(BG.t); if (n) { const t = ac.currentTime; BG.pos[BG.cur] = (n.off + t - n.at) % n.len; n.g.gain.cancelScheduledValues(t); n.g.gain.setValueAtTime(n.g.gain.value, t); n.g.gain.linearRampToValueAtTime(0, t + s); n.src.stop(t + s + .05); } if (BG.el) { BG.el.pause(); BG.el = null; } BG.node = null; BG.cur = ''; BG.k++; };
 const bgBuf = async n => { if (BG.buf[n]) return BG.buf[n]; const raw = window.BGMDATA?.[n] ? Uint8Array.from(atob(BGMDATA[n]), c => c.charCodeAt(0)).buffer : await fetch(`bgm/${n}.mp3`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }); let c = ac; try { c = new OfflineAudioContext(2, 1, 32000); } catch (e) {} const b = await new Promise((r, j) => { const p = c.decodeAudioData(raw, r, j); p?.catch?.(j); }); for (const k of Object.keys(BG.buf)) if (k !== BG.cur && Object.keys(BG.buf).length > 1) delete BG.buf[k]; return BG.buf[n] = b; };
 async function bgOn(n) {
   if (store.bgm === false || document.hidden || !au() || n === BG.cur) return; bgOff(); const k = BG.k; BG.cur = n;
-  try { if (location.protocol === 'file:' && !window.BGMDATA) throw 0; const b = await bgBuf(n); if (k !== BG.k) return; const src = ac.createBufferSource(), v = ac.createGain(), t = ac.currentTime + .05, off = BG.pos[n] || 0; src.buffer = b; src.loop = true; v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(BVOL, t + 2.6); src.connect(v).connect(ac.destination); src.start(t, off); BG.node = { src, g: v, at: t, off, len: b.duration }; }
-  catch (e) { if (k !== BG.k || location.protocol !== 'file:') return; const a = BG.el = new Audio(`bgm/${n}.mp3`); a.loop = true; a.volume = .4; a.play().catch(() => {}); } // 直接双击打开的时候
+  try { if (location.protocol === 'file:' && !window.BGMDATA) throw 0; const b = await bgBuf(n); if (k !== BG.k) return; const src = ac.createBufferSource(), v = ac.createGain(), t = ac.currentTime + .05, off = BG.pos[n] || 0; src.buffer = b; src.loop = true; v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(BVOL, t + 2.6); src.connect(v).connect(mix()); src.start(t, off); BG.node = { src, g: v, at: t, off, len: b.duration }; }
+  catch (e) { if (k !== BG.k) return; const a = BG.el = new Audio(`bgm/${n}.mp3`); a.loop = true; a.volume = 1; a.play().catch(() => {}); } // 直接双击打开、或者取不到文件的时候
 }
 const bgm = n => { if (n === BG.want && (BG.cur === n || BG.t)) return; BG.want = n; clearTimeout(BG.t); BG.t = setTimeout(() => { BG.t = 0; bgOn(n); }, BG.cur ? 700 : 60); };
-for (const e of ['pointerdown', 'keydown']) addEventListener(e, () => { au(); if (BG.want && !BG.cur) bgOn(BG.want); }, { capture: true, passive: true });
+// 手机上要等手指抬起来才准出声，所以按下、抬起、点击都试一次
+let woke = 0; const wake = () => { if (!au()) return; if (!woke) sess(); if (ac.state !== 'running' || !woke) { try { const q = ac.createBufferSource(); q.buffer = ac.createBuffer(1, 1, 22050); q.connect(ac.destination); q.start(0); } catch (e) {} } woke = 1; if (BG.el?.paused) BG.el.play().catch(() => {}); if (BG.want && !BG.cur) bgOn(BG.want); };
+for (const e of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, wake, { capture: true, passive: true });
 document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) { BG.el?.pause(); ac.suspend(); } else { ac.resume(); BG.el?.play().catch(() => {}); if (BG.want && !BG.cur) bgOn(BG.want); } });
 const TUNE = { les: 'practice', reh: 'practice', cram: 'practice', sign: 'practice', duos: 'practice', inst: 'practice', biz: 'day', go: 'out', sport: 'out', exs: 'stage', exgo: 'stage', exres: 'stage', exair: 'stage', pre: 'stage', all: 'stage', stage: 'stage', backst: 'stage', showres: 'stage', bday: 'party', xmas: 'party', anni: 'party', gala: 'party', heart: 'night', chat: 'night', end: 'night' };
 
@@ -6534,7 +6539,7 @@ const onUI = e => {
   if (d.app) { app = d.app; cur = null; return draw(1); } if (d.th) { cur = d.th; draw(1); return save(); } if (i === 'thx') { flush(); cur = null; return draw(1); } if (d.rp) { send(+d.rp); draw(); return save(); } if (i === 'rf') { refresh(); return draw(1); } if (d.lk) liked.has(+d.lk) ? liked.delete(+d.lk) : liked.add(+d.lk);
   if (d.p) { gw = d.p; gi = null; } if (d.f) gi = +d.f; if (i === 'give') { gsay = gifts(gw)[gi]; S.giftm = S.far[gw] = S.m; S.given.push(gk(gw) + gi); if (gifts(gw).every((_, j) => S.given.includes(gk(gw) + j))) S.given = S.given.filter(x => x[0] !== gw); pop(apply(`${gw}+7 ${gw}!-15 mood+3`)); chime(); save(); }
   if (d.c) { cw = d.c; cp = 0; cs = null; } if (i === 'big') cp = (cp + 1) % POSES.length; if (d.sk) cs = +d.sk; if (i === 'sb') cs = null;
-  if (i === 'snd') { store.snd = !store.snd; persist(); click(); } if (i === 'bgm') { store.bgm = store.bgm === false; persist(); if (store.bgm) bgOn(BG.want); else bgOff(.5); } if (i === 'howto') { sh.hidden = true; sh.innerHTML = ''; view = viewWas = ''; idle(); return guide(); } if (i === 'home') { running++; return title(); } if (d.sv) { if (store.slots[+d.sv] && over !== +d.sv) over = +d.sv; else { store.slots[+d.sv] = copy(store.auto || S); persist(); over = ''; } } if (d.ld) { load(store.slots[+d.ld]); store.auto = copy(S); persist(); plan = null; freeing = false; return loop(); }
+  if (i === 'snd') { store.snd = !store.snd; persist(); sess(); click(); } if (i === 'bgm') { store.bgm = store.bgm === false; persist(); sess(); if (store.bgm) bgOn(BG.want); else bgOff(.5); } if (i === 'howto') { sh.hidden = true; sh.innerHTML = ''; view = viewWas = ''; idle(); return guide(); } if (i === 'home') { running++; return title(); } if (d.sv) { if (store.slots[+d.sv] && over !== +d.sv) over = +d.sv; else { store.slots[+d.sv] = copy(store.auto || S); persist(); over = ''; } } if (d.ld) { load(store.slots[+d.ld]); store.auto = copy(S); persist(); plan = null; freeing = false; return loop(); }
   if (V[view]) draw(!!(d.slot || d.c || d.y));
 };
 ui.onclick = onUI; sh.onclick = e => { if (e.target === sh) return close(); onUI(e); };
