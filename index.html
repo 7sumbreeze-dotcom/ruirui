@@ -1966,6 +1966,16 @@ const DEMO = { l: ['瑞|妈咪妈咪！我写完了', '瑞|一整首！', '瑞|�
   ['你唱给我听', ['#他怕吵醒别人，唱得很小声'], 'mood+8 vo+4 cr+8'],
   ['先给队友听听', ['恒笑|哇这个可以发吧！', '橹|我要当第一个会唱的人', '桂|你什么时候写的啊，都不跟我说'], 'mood+7 恒+3 橹+3 桂+2 cr+8']] };
 
+const DEMONAME = { // 他自己取好的歌名
+  '我不知道': { l: ['瑞|名字我已经想好了，叫《我不知道》'], o: [
+    ['到底叫什么呀', ['瑞笑|就叫《我不知道》呀！我刚刚跟桂源说，他也问了我三遍'], 'mood+7 fun+1'], ['好听，就叫这个', ['瑞笑|嘿嘿，我也觉得好听'], 'mood+7']] },
+  'BABE': { l: ['瑞|名字我已经想好了，叫《BABE》'], o: [
+    ['怎么想到叫这个的', ['瑞|我哼着哼着就哼出这个词了，后来想换别的，都没有这个顺口'], 'mood+6 cr+1'], ['好听，就叫这个', ['瑞笑|那我把它写在封面上，写大一点'], 'mood+7']] },
+  'Get into this': { l: ['瑞|名字我已经想好了，叫《Get into this》'], o: [
+    ['是什么意思呀', ['瑞|就是一听就很投入的意思，我做的时候就是这样，都忘记吃饭了'], 'mood+6 cr+1'], ['哇，还是英文的', ['瑞笑|我查过字典了，没有写错哦'], 'mood+7 fun+1']] },
+  '09\'s Pimple': { l: ['瑞|名字我已经想好了，叫《09\'s Pimple》'], o: [
+    ['Pimple是什么呀', ['瑞|是痘痘！我是09年的嘛，写歌那几天额头上刚好长了一颗，好痛'], 'mood+6 fun+1'], ['这个名字好可爱', ['瑞笑|是吧！它现在还在我额头上，你看'], 'mood+7 fun+1']] },
+};
 /* ---------- 群聊 ---------- */
 const CHAT = [
   { id: 'c1', name: '群聊(8)', t: '21:14', l: ['罕|都进来了没', '罕|报数', '奇|1', '铭|2', '桂|3', '恒|这个是要做什么', '文|报数，你是4', '恒|4', '橹|那我是5吗', '罕|对 你直接报就行', '橹|5', '橹|谢谢'], o: [
@@ -6139,7 +6149,7 @@ Object.assign(STEP, {
     const own = mixUp(O.filter(o => o[4])), base = mixUp(O.filter(o => !o[4])), deck = []; while (own.length || base.length) deck.push(...own.splice(0, 4), ...base.splice(0, 2)); let k = 0, c = []; const old = S.lyr.map(q => q[0]), paper = () => `<div class="lyr">${[...old, ...c.map(j => deck[j][0])].slice(-4).map((t, i, a) => `<p class="${i >= a.length - c.length ? 'nw' : ''}">${esc(t)}</p>`).join('') || '<p class="nw">……</p>'}</div>`; setSc(S.m === 21 ? 'vocal' : 'dorm', ['瑞'], { quiet: true });
     for (;;) { const V5 = [0, 1, 2, 3, 4].map(j => (k + j) % deck.length), a = await wait(panel(['写歌　开头', '写歌　副歌', '写歌　最后一段'][clamp(old.length / 2, 0, 2) | 0], `${paper()}<div class="sg lys">${V5.map(j => `<button class="row ${c.includes(j) ? 'on' : ''}" id="g${j}" data-k="s${j}" aria-pressed="${c.includes(j)}"><b>${esc(deck[j][0])}</b></button>`).join('')}</div>`, `<button class="bt w" id="re" data-k="re">换几句</button><button class="bt r" id="ok" data-k="ok" ${c.length === 2 ? '' : 'disabled'}>就这两句</button>`, 'mid', 0)); if (a === 'ok') break; if (a === 're') { k = (k + 5) % deck.length; continue; } const j = +a.slice(1); c = c.includes(j) ? c.filter(x => x !== j) : [...c, j].slice(-2); }
     clear(); const [A, B] = c.map(j => deck[j]), y = A[1] === B[1]; S.lyr.push([A[0], A[2], A[3]], [B[0], B[2], B[3]]); if (y) chime(); pop(apply(`cr+${y ? 12 : 7} mood+${y ? 6 : 4} ${[...new Set([A[2], B[2]].filter(Boolean))].map(x => x + '+2').join(' ')}`)); await play({ bg: S.m === 21 ? 'vocal' : 'dorm', w: G.w, l: G[y ? 'yes' : 'no'] }, {});
-    if (S.lyr.length >= 6 && !S.lyn) { setSc('dorm', ['瑞'], { quiet: true }); box(line('瑞|写完啦！叫什么名字好呀'), LYNAME.map(t => `《${t}》`)); S.lyn = LYNAME[await choose()]; S.songs.push(S.lyn); pop(apply('cr+6 mood+8 say+1')); box(line('瑞笑|好！先谁都不告诉')); await tap(); clear(); }
+    if (S.lyr.length >= 6 && !S.lyn) { setSc('dorm', ['瑞'], { quiet: true }); const L = mixUp(LYNAME).slice(0, 4); box(line('瑞|写完啦！叫什么名字好呀'), L.map(t => `《${t}》`)); S.lyn = L[await choose()]; S.songs.push(S.lyn); pop(apply('cr+6 mood+8 say+1')); box(line('瑞笑|好！先谁都不告诉')); await tap(); clear(); }
   },
 });
 /* ---------- 第三年 ---------- */
@@ -6185,7 +6195,7 @@ async function song3(k, n, who) { // 前面一段、鞠躬、下台
   const me = running, b = ACT3[k][0], s = S.set?.find(q => q.n === n), vars = v3(k), o = { title: `《${n}》`, vars, crowd: false, pose: poses('唱', ['瑞', ...who]) }; dms = true; await play({ bg: 'stage', cast: who.join(''), l: b.l, o: b.o }, o); if (me !== running) return; S.node = { n, k: '唱', who: who[0], all: who, f: 1 }; await STEP.perform(); if (me !== running) return; chime(); dms = true; await play({ bg: 'stage', cast: who.join(''), l: b.z }, o); dms = false;
   if (k === 'kep') { const d = S.duet.at(-1); if (d) d.hi = s && s.tier !== 'lo' ? 1 : 0; for (const y of who) S.far[y] = S.m; }
 }
-const LYNAME = ['River', 'Wind, Take Me Away', 'BE THE ONE', 'Bouncing on the Beach'];
+const LYNAME = ['橘子汽水', '小猫打呼噜', '多放一点糖', '草莓味的星期天', '跟屁虫', '一二三木头人', '今天不想起床', '蘑菇下雨了', '小饼干', '晚安小怪兽', '冰淇淋化掉了', '月亮打喷嚏', '毛茸茸', '咕噜咕噜'];
 /* 能写进歌里的：都有的，加上他真碰到过的。[词, 韵, 谁, 那个人的反应, 是不是自己的事] */
 const lyrs = () => LYRIC.flatMap(([rh, t, w, id, re]) => {
   if (!id) return [[t, rh, w, re, 0]]; if (id[0] !== '~') return seen(id) ? [[t, rh, w, re, 1]] : [];
@@ -6280,8 +6290,8 @@ async function hang(x, title, soft) {
 }
 async function thaw(x) { if (!cold(x)) return; const L = THAW[x], n = L.findIndex((_, j) => !seen('t' + x + j)), i = n < 0 ? Math.floor(Math.random() * L.length) : n; mark('t' + x + i); S.far[x] = S.m; return play({ w: x, ...L[i] }); }
 async function demo() {
-  await play({ bg: 'dorm', ...DEMO }, { mom: true }); const L = ['我不知道', 'BABE', 'Get into this', '09\'s Pimple']; setSc('dorm', ['瑞']); box(line('瑞|叫什么名字好呀'), L.map(t => `《${t}》`)); const k = await choose(); S.songs.push(L[k]);
-  S.news.unshift([S.m, '阿满今天听什么', '音乐', `《${L[k]}》是他自己写的？？这个年纪会写歌了吗`, ['好听 单曲循环了', '背景里是不是有人在打呼噜', '哈哈哈哈我也听到了'], 600]); box(line('瑞笑|发出去了！发出去了！')); chime(); pop(apply(`fans+8 rep+3 mood+6 cr+6 ${k === 3 ? top + '+5' : ''}`)); await tap(); clear();
+  await play({ bg: 'dorm', ...DEMO }, { mom: true }); const n = any(Object.keys(DEMONAME)); await play({ bg: 'dorm', ...DEMONAME[n] }, { mom: true }); S.songs.push(n);
+  S.news.unshift([S.m, '阿满今天听什么', '音乐', `《${n}》是他自己写的？？这个年纪会写歌了吗`, ['好听 单曲循环了', '背景里是不是有人在打呼噜', '哈哈哈哈我也听到了'], 600]); box(line('瑞笑|发出去了！发出去了！')); chime(); pop(apply(`fans+8 rep+3 mood+6 cr+6`)); await tap(); clear();
 }
 /* ---------- 运动会 ---------- */
 async function sport(k) {
