@@ -7016,9 +7016,9 @@ const LIL = {}; globalThis.lili = (b = 0, w = 0) => LIL[[b, w]] ||= (() => {
   E(14, 24, 7, 5, L); R(8, 25, 12, 4, L); R(7, 23, 2, 1, D); R(7, 25, 2, 1, D); R(19, 23, 2, 1, D); R(19, 25, 2, 1, D); E(14, 23, 4, 5, W); M2(9, 25, 3, 3, L); M2(9, 25, 3, 1, D); M2(9, 28, 4, 1, W); R(13, 28, 2, 1, '#ece4de');
   for (let i = 0; i < 6; i++) { M2(4, 2 + i, 2 + i, 1, L); if (i > 1) M2(5, 2 + i, i - 1, 1, '#f5bfc0'); }
   E(14, 12, 12, 8, L); E(14, 7, 8, 3, M); M2(11, 5, 1, 4, D); R(13, 5, 2, 3, D); M2(8, 6, 1, 2, D); E(14, 17, 7, 3, W); R(13, 11, 2, 4, W); M2(2, 10, 2, 1, D); M2(2, 12, 2, 1, D);
-  if (b) { M2(5, 13, 1, 1, '#4a4250'); M2(6, 14, 3, 1, '#4a4250'); M2(9, 13, 1, 1, '#4a4250'); }
-  else for (const x of [5, 18]) { const K = '#3a2b31', A = '#f0b655'; R(x + 1, 10, 3, 1, K); R(x, 11, 5, 4, A); R(x + 1, 11, 3, 4, K); R(x + 1, 15, 3, 1, '#f9d58c'); R(x + 1, 11, 2, 2, '#fff'); R(x + 3, 14, 1, 1, '#d9b08a'); }
-  M2(3, 16, 3, 2, '#f9c9c6'); R(13, 15, 2, 1, '#ee9599'); M2(12, 16, 1, 1, '#a88a92'); R(13, 17, 2, 1, '#a88a92');
+  if (b) { M2(7, 13, 1, 1, '#4a4250'); M2(8, 14, 3, 1, '#4a4250'); M2(11, 13, 1, 1, '#4a4250'); }
+  else for (const x of [7, 16]) { const K = '#3a2b31', A = '#f0b655'; R(x + 1, 10, 3, 1, K); R(x, 11, 5, 4, A); R(x + 1, 11, 3, 4, K); R(x + 1, 15, 3, 1, '#f9d58c'); R(x + 1, 11, 2, 2, '#fff'); R(x + 3, 14, 1, 1, '#d9b08a'); }
+  M2(4, 16, 3, 2, '#f9c9c6'); R(13, 15, 2, 1, '#ee9599'); M2(12, 16, 1, 1, '#a88a92'); R(13, 17, 2, 1, '#a88a92');
   const im = g.getImageData(0, 0, 28, 30), u = new Uint32Array(im.data.buffer), on = u.map(v => v ? 1 : 0); for (let y = 0; y < 30; y++) for (let x = 0; x < 28; x++) { const i = y * 28 + x; if (!on[i] && (x && on[i - 1] || x < 27 && on[i + 1] || on[i - 28] || on[i + 28])) u[i] = 0xff6e5a66; } g.putImageData(im, 0, 0); return c;
 })();
 /* 拍照用的东西：相机、花、伞、盖在脸上的帽子、羽毛球拍 */
@@ -7268,7 +7268,8 @@ const ACT5 = {
       ["你有几个节目", ["瑞|好多！还有一个双人舞台，老师说搭档自己找"], "mood+7"],
       ["重庆热不热", ["瑞|热得要命！我们从北京回来，一下飞机张桂源就说，还是回家热得安逸"], "mood+7"]] }],
   want54: [
-    { l: ["师|瑞瑞，八月除了公演，还有几件事想找你，时间只够去一件。你自己选", "瑞|妈咪，我都有点想去，你觉得呢"], o: [
+    { l: ["师|瑞瑞，八月除了公演，还有几件事想找你，时间只够去一件。你自己选", "瑞|妈咪，我都有点想去，可是也想跟大家在一起，你觉得呢"], o: [
+      ["留下来跟大家一起练", ["师|好，那几件事我去回掉。公演完放几天假，放完假回来八个人一起上课"], "mood+7"],
       ["去录那个唱歌节目", ["师|好，八月底录，就你一个人去，歌你自己定"], "mood+7"],
       ["去国外上三个星期的音乐课", ["师|公演一结束就走，回来刚好赶上九月拍团综"], "mood+7"],
       ["在公演上加一个乐队的节目", ["师|那你自己去问他们，这个月要多练一样了", "瑞|陈奕恒肯定会答应的！"], "mood+7"],
@@ -7307,6 +7308,15 @@ const ACT5 = {
       ["（捡贝壳）", ["#陈浚铭捡了满满一口袋，回去的时候口袋一直在滴水"], "mood+7"],
       ["（给大家拍照）", ["#瑞瑞现在拍照可熟练了，先看太阳在哪边，再让大家站好", "奇|瑞瑞你好专业！"], "mood+7 奇+6"],
       ["（坐着看海）", ["文|明年我们还来吗", "瑞|来呀，老师说明年还有"], "mood+7 文+6"]] }],
+  team54: [
+    { l: ["#公演完放了几天假，八个人回公司上课，老师这个星期只教一支八个人的舞", "师|中间那个位置，今天一人站一遍，每个人都试一试。瑞瑞先来"], o: [
+      ["站中间有点紧张哎", ["奇|紧张什么！我们都在你旁边！"], "mood+7 奇+6 da+2"],
+      ["那我来数拍子", ["#瑞瑞一边跳一边数，跳到第二遍，八个人就齐了"], "mood+7 da+2"],
+      ["小铭你先来嘛", ["铭|不要，老师叫的是你！"], "mood+7 铭+6 da+2"]] },
+    { l: ["#八个人轮完，老师把刚才录的几遍放给他们看", "罕|函瑞哥哥站中间这遍最齐！", "桂|我站中间那遍也不差嘛", "文|你那遍快了半拍"], o: [
+      ["我们再跳一遍吧", ["恒|好，跳完去吃饭"], "mood+7 恒+6 da+2"],
+      ["桂源，你再站一次嘛", ["桂笑|要得，这遍我肯定不快了"], "mood+7 桂+6 da+2"],
+      ["发给我，我要给我妈妈看", ["橹|发群里了，你自己存"], "mood+7 橹+6 da+2"]] }],
   tv54: [
     { l: ["#八月底，瑞瑞一个人去录一个唱歌的节目，现场坐了好多不认识的歌手", "瑞|老师好，我是张函瑞，我十六岁，今天想唱一首歌"], o: [
       ["唱得放松一点", ["#瑞瑞唱完，一位歌手老师说，他十六岁的时候还唱不出这样的声音"], "mood+7"],
@@ -8138,7 +8148,7 @@ globalThis.SET5 = {
   bj52: { bg: 'room', cast: all7, t: '北京' }, rule: { bg: 'room', cast: all7, t: '突围' }, first: { bg: 'room', cast: all7, t: '突围', tune: 'night' }, vocal52: { bg: 'exam', t: '声乐考核', crowd: 0 }, rank52: { bg: 'room', cast: '奇橹铭文', t: '成绩' }, nt52: { mom: 1, quiet: 1, tune: 'night' }, who52: { bg: 'room', quiet: 1, tune: 'night' },
   why53: { bg: 'room', tune: 'night' }, stay53: { mom: 1, tune: 'night' }, with53: { bg: 'room', tune: 'practice' }, pick53: { mom: 1 }, how53: { bg: 'vocal', tune: 'practice' }, turn53: { bg: 'room', cast: all7, t: '轮流表演', tune: 'practice' }, solo53: { bg: 'stage' }, his53: { bg: 'stage', t: '第二次舞台', tune: 'stage', crowd: 0 }, hisn53: { bg: 'stage', t: '第二次舞台', tune: 'stage', crowd: 0 },
   theme53: { bg: 'room', cast: all7, t: '《全世界陪我出发》', tune: 'practice' }, last53: { bg: 'stage' }, hair53: { cast: '铭罕桂奇' }, run53: { bg: 'field', cast: all7, t: '家族运动会', tune: 'out' }, jump53: { bg: 'field', cast: '铭桂', t: '跳高', prop: '跳高', tune: 'out' }, foam53: { bg: 'field', cast: '罕奇', t: '泡沫摔跤', prop: '泡沫摔跤', tune: 'out' }, arrow53: { bg: 'field', cast: '奇橹', t: '双人射箭', prop: '双人射箭', tune: 'out' },
-  want54: { bg: 'vocal' }, duo54: { bg: 'room' }, prac54: { bg: 'vocal', tune: 'practice' }, watch54: { bg: 'hotel', cast: all7, t: '《我们的少年时代2》', tune: 'night' }, show54: { bg: 'back', cast: all7, mom: 1, t: '第肆象限', tune: 'stage' }, any54: { bg: 'stage' }, quad54: { bg: 'stage' }, beach54: { bg: 'sea', cast: '奇文铭', t: '青岛', tune: 'out' }, tv54: { bg: 'stage', t: '唱歌节目', quiet: 1, tune: 'stage' }, abroad54: { bg: 'vocal', t: '国外的音乐课', quiet: 1, tune: 'practice' }, band54: { bg: 'stage', cast: '罕恒铭奇', t: '乐队', tune: 'stage' }, rest54: { bg: 'home', quiet: 1 },
+  want54: { bg: 'vocal' }, duo54: { bg: 'room' }, prac54: { bg: 'vocal', tune: 'practice' }, watch54: { bg: 'hotel', cast: all7, t: '《我们的少年时代2》', tune: 'night' }, show54: { bg: 'back', cast: all7, mom: 1, t: '第肆象限', tune: 'stage' }, any54: { bg: 'stage' }, quad54: { bg: 'stage' }, beach54: { bg: 'sea', cast: '奇文铭', t: '青岛', tune: 'out' }, team54: { bg: 'room', cast: all7, tune: 'practice' }, tv54: { bg: 'stage', t: '唱歌节目', quiet: 1, tune: 'stage' }, abroad54: { bg: 'vocal', t: '国外的音乐课', quiet: 1, tune: 'practice' }, band54: { bg: 'stage', cast: '罕恒铭奇', t: '乐队', tune: 'stage' }, rest54: { bg: 'home', quiet: 1 },
   go55: { bg: 'bus', cast: all7, t: '新加坡旅行', tune: 'out' }, out55: { bg: 'lion', cast: all7, t: '到新加坡了', tune: 'out' }, room55: { bg: 'hotel', t: '分房间', tune: 'night' }, keep55: { bg: 'hotel', cast: all7, t: '小守护', tune: 'night' }, morn55: { bg: 'hawker', cast: all7, t: '早饭', tune: 'out' },
   lion: { bg: 'lion', cast: all7, t: '鱼尾狮', tune: 'out' }, nzoo: { bg: 'nzoo', cast: all7, t: '夜间动物园', tune: 'night' }, beach: { bg: 'sea', cast: all7, t: '海边', tune: 'out' }, ride: { bg: 'fair', cast: all7, t: '主题乐园', tune: 'out' }, alley: { bg: 'alley', cast: all7, t: '彩色的老街', tune: 'out' }, slide: { bg: 'sea', cast: all7, t: '水上乐园', prop: '水上乐园', tune: 'out' }, grove: { bg: 'grove', cast: all7, t: '大树花园', tune: 'night' }, bazaar: { bg: 'hawker', cast: all7, t: '老市场', tune: 'out' },
   order55: { bg: 'hawker', cast: all7, t: '点菜', tune: 'out' }, miss55: { bg: 'bus', cast: all7, t: '坐过站', tune: 'out' }, care1: { mom: 1, bg: 'alley', t: '小守护', tune: 'out' }, care2: { bg: 'alley', t: '小守护', tune: 'out' }, care3: { mom: 1, bg: 'hotel', t: '小守护', tune: 'night' }, clue55: { bg: 'hotel', quiet: 1, t: '小守护', tune: 'night' }, rain55: { bg: 'eaves', cast: all7, t: '突然下雨', tune: 'out' }, light55: { bg: 'bay', cast: all7, t: '灯光秀', tune: 'night' }, crowd55: { bg: 'hotel', cast: all7, t: '还没睡', tune: 'night' },
@@ -8152,7 +8162,7 @@ globalThis.SET5 = {
 for (const k of ['h49', 'z49', 'h50', 'z50', 'h51', 'z51', 'z53', 'h54', 'z54', 'zz54', 'z55', 'h56', 'z56', 'h57', 'z57', 'h58', 'z58', 'h59', 'z59']) SET5[k] = { mom: 1, quiet: 1 };
 globalThis.PHONE5 = { q49: ['八个人(8)', '22:14'], q50: ['八个人(8)', '20:47'], q51: ['八个人(8)', '19:35'], q52: ['八个人(8)', '21:52'], q53: ['八个人(8)', '18:20'], q54: ['八个人(8)', '22:31'], q55: ['八个人(8)', '20:16'], q55b: ['八个人(8)', '20:16'], q56: ['八个人(8)', '19:08'], q57: ['八个人(8)', '21:25'], q58: ['八个人(8)', '20:52'], q59: ['八个人(8)', '22:40'], q60a: ['八个人(8)', '20:03'], q60b: ['八个人(8)', '00:00'], pm60: ['', '23:12'] };
 /* 快进的时候也要演的 */
-globalThis.KEEP5 = 'h49 read ball open wait5 z49 lines nerve after5 wrap group z50 back51 pop51 wind z51 bj52 rule first vocal52 rank52 who52 why53 with53 how53 turn53 his53 hisn53 theme53 run53 jump53 foam53 arrow53 z53 prac54 watch54 show54 beach54 tv54 abroad54 band54 rest54 z54 zz54 h56 cat56 vet56 name56 two56 bd50 bd51 song56 bd52 z56 ex57 res57 shelter57 eight57 one57 z57 film58 find58 cook58 tv58 xmas5 talk5 yuan58 name58 z58 reh59 pre59 post59 bed59 z59 gala60 q60a q60b pm60 five60 z60'.split(' ');
+globalThis.KEEP5 = 'h49 read ball open wait5 z49 lines nerve after5 wrap group z50 back51 pop51 wind z51 bj52 rule first vocal52 rank52 who52 why53 with53 how53 turn53 his53 hisn53 theme53 run53 jump53 foam53 arrow53 z53 prac54 watch54 show54 beach54 team54 tv54 abroad54 band54 rest54 z54 zz54 h56 cat56 vet56 name56 two56 bd50 bd51 song56 bd52 z56 ex57 res57 shelter57 eight57 one57 z57 film58 find58 cook58 tv58 xmas5 talk5 yuan58 name58 z58 reh59 pre59 post59 bed59 z59 gala60 q60a q60b pm60 five60 z60'.split(' ');
 /* ---------- 十七岁：[冷战, 普通, 玩得好, 好朋友] ---------- */
 globalThis.BLESS5 = {
   桂: [['桂|张函瑞，生日快乐。架我们明天再吵，今天你过生日，你最大。祝你十七岁啥子都顺，早点跟我和好。', '瑞|明天也不要吵了嘛'],
@@ -8636,7 +8646,7 @@ const ON5 = {
   51: { a: ['y5 back51', 'y5 pop51'], b: ['y5 wind'], c: ['y5c q51', 'y5 photo51', 'photo river'], d: ['y5 album51'], e: ['bub', 'y5 z51'] },
   52: { a: ['y5 bj52', 'y5 rule', 'y5 first', 'plan5', 'y5 vocal52', 'y5 rank52', 'y5c q52', 'bub', 'y5 nt52', 'plan5', 'grow4', 'y5 who52'] },
   53: { a: ['y5 why53', 'y5 stay53', 'y5 with53', 'y5 pick53', 'y5 how53', 'plan5', 'y5 turn53', 'solo5', 'y5 his53', 'y5 hisn53', 'y5c q53', 'y5 hair53', 'bub', 'y5 theme53', 'last5', 'y5 run53', 'y5 jump53', 'y5 foam53', 'y5 arrow53', 'grow4', 'y5 z53'] },
-  54: { a: ['y5 want54', 'duo5'], b: ['y5 prac54'], d: ['bub'], e: ['y5 watch54', 'y5c q54', 'y5 show54', 'y5 band54', 'any5', 'show5', 'quad5', 'showres', 'y5 beach54', 'y5 tv54', 'y5 abroad54', 'y5 rest54', 'y5 z54', 'y5 zz54'] },
+  54: { a: ['y5 want54', 'duo5'], b: ['y5 prac54'], d: ['bub'], e: ['y5 watch54', 'y5c q54', 'y5 show54', 'y5 band54', 'any5', 'show5', 'quad5', 'showres', 'y5 beach54', 'y5 team54', 'y5 tv54', 'y5 abroad54', 'y5 rest54', 'y5 z54', 'y5 zz54'] },
   55: { a: ['y5 go55', 'y5 out55', 'set5', 'y5 room55', 'y5 keep55', 'y5 morn55', 'route5', 'spot5 0', 'clue5 0', 'y5 care1', 'spot5 1', 'y5 miss55', 'order5', 'y5 care2', 'clue5 1', 'spot5 2', 'y5 rain55', 'y5 crowd55', 'spot5 3', 'y5 light55', 'y5 care3', 'clue5 2', 'y5 race0', 'race5 1', 'race5 2', 'race5 3', 'roof5', 'wheel5', 'y5 end55', 'book5', 'y5c q55', 'y5 back55', 'bub', 'grow4', 'y5 z55'] },
   56: { a: ['y5 cat56', 'y5 vet56', 'y5 name56'], b: ['y5 two56'], d: ['y5 bd50', 'photo 1', 'y5 bd51', 'y5 song56', 'bless4', 'y5 bd52'], e: ['y5 later56', 'y5c q56', 'y5 litter56', 'bub', 'y5 z56'] },
   57: { a: ['exam3', 'y5 ex57', 'exres', 'y5 res57'], b: ['y5 shelter57'], c: ['y5 eight57'], d: ['y5 one57'], e: ['y5c q57', 'y5 wool57', 'bub', 'y5 z57'] },
@@ -9235,9 +9245,9 @@ const v5 = k => {
   return { x, X: nm(x), y, Y: y && nm(y) };
 };
 const act5 = k => { // 这一段今年该演哪个样子
-  const w = S.flag.want5, x = v5(k).x; if (k === 'with53' && !S.flag.with53 || k === 'his53' && !S.flag.with53 || k === 'hisn53' && S.flag.with53) return null; if ({ tv54: 'tvo', abroad54: 'tcr', band54: 'tins', rest54: 'rest' }[k] && { tv54: 'tvo', abroad54: 'tcr', band54: 'tins', rest54: 'rest' }[k] !== w || k === 'z54' && w === 'tcr' || k === 'zz54' && w !== 'tcr') return null;
+  const w = S.flag.want5, x = v5(k).x; if (k === 'with53' && !S.flag.with53 || k === 'his53' && !S.flag.with53 || k === 'hisn53' && S.flag.with53) return null; if (k === 'team54' && !['team', 'none'].includes(w) || { tv54: 'tvo', abroad54: 'tcr', band54: 'tins', rest54: 'rest' }[k] && { tv54: 'tvo', abroad54: 'tcr', band54: 'tins', rest54: 'rest' }[k] !== w || k === 'z54' && w === 'tcr' || k === 'zz54' && w !== 'tcr') return null;
   if (!ACT5[k]?.length) return ALT5[k] && copy(ALT5[k][x]); const B = copy(ACT5[k]), l = B[0].l;
-  if (k === 'want54') { const has = ['tvo', 'tcr', 'tins'].map(q => !!S.flag['试' + q]); if (!has.some(Boolean)) { S.flag.want5 ||= 'none'; return null; } B[0].o.forEach((o, i) => { if (i < 3 && !has[i]) o[3] = 'm>=999'; }); }
+  if (k === 'want54') { const has = ['tvo', 'tcr', 'tins'].map(q => !!S.flag['试' + q]); if (!has.some(Boolean)) { S.flag.want5 ||= 'none'; return null; } B[0].o.forEach((o, i) => { if (i && i < 4 && !has[i - 1]) o[3] = 'm>=999'; }); if (has.filter(Boolean).length === 1) { l[0] = '师|瑞瑞，八月除了公演，还有一件事想找你，去不去你自己定'; l[1] = '瑞|妈咪，我有点想去，可是也想跟大家在一起，你觉得呢'; B[0].o[0][1] = ['师|好，那边我去回掉。公演完放几天假，放完假回来八个人一起上课']; B[0].o[4][0] = '不去，在家歇一歇吧'; } }
   if (k === 'later56') { const A = ALT5.later56, ex = [['tvo', S.flag.试tvo], ['tcr', S.flag.试tcr], ['tins', S.flag.试tins], ['rest', S.grie > 60 || S.flag.want5 === 'rest']]; for (const [q, on] of ex) { const o = copy(A[q][0].o[0]); if (!on) o[3] = 'm>=999'; B[0].o.push(o); } B[0].z = A.post[0].l; }
   if (k === 'ex57') l.splice(0, l.length, ...l.map(s => s.replace('珠玉', S.exn?.[0] || '珠玉'))); if (k === 'res57') { const R = S.ranks.filter(q => q[2]), a = R.at(-1), b = R.at(-2); if (a && b && a[2][1] >= b[2][1]) { l[0] = '#成绩贴在练习室外面，瑞瑞声乐还是第一'; l[1] = '文|舞蹈那段你改过以后好看多了，手的动作都干净了'; } }
   if (k === 'talk5') { const c0 = S.ct1 || {}, c = q => (S.ct[q] || 0) - (c0[q] || 0), L = CK.filter((_, i) => ckOn(i)), n = L.reduce((s, q) => s + c(q), 0) / L.length, top = L.sort((a, b) => c(b) - c(a))[0], y = c(top) > n * 1.5 ? top : 'even'; S.flag['五年底' + y] = 1; l.push(...(ALT5.talk5[y][0]?.l || ALT5.talk5[y])); }
@@ -9267,7 +9277,7 @@ Object.assign(STEP, {
   },
   after5(k, i, n, v) { // 选完以后要记下来的
     const song = t => { if (!S.songs.includes(t)) S.songs.push(t); }; if (k === 'wind') song('Wind, Take Me Away'); if (k === 'song56') song("Baby's Horizon"); if (k === 'who52') S.px5 = v.x; if (k === 'name56') S.flag.lili = 1; if (i < 0) return;
-    if (k === 'stay53' && i === 0) { S.flag.with53 = 1; S.flag['选' + v.x] = (S.flag['选' + v.x] || 0) + 1; } if (k === 'pick53') S.song53 = EXSAVE[i]; if (k === 'want54') S.flag.want5 = ['tvo', 'tcr', 'tins', 'rest'][i]; if (k === 'later56') S.flag.later = ['大家', '写歌', '慢慢来', 'tvo', 'tcr', 'tins', 'rest'][i]; if (k === 'name58') song(['八只小猫', '食堂见', '晚安重庆'][i]); if (/^care/.test(k) && i === 2) tp5().care++;
+    if (k === 'stay53' && i === 0) { S.flag.with53 = 1; S.flag['选' + v.x] = (S.flag['选' + v.x] || 0) + 1; } if (k === 'pick53') S.song53 = EXSAVE[i]; if (k === 'want54') S.flag.want5 = ['team', 'tvo', 'tcr', 'tins', 'rest'][i]; if (k === 'later56') S.flag.later = ['大家', '写歌', '慢慢来', 'tvo', 'tcr', 'tins', 'rest'][i]; if (k === 'name58') song(['八只小猫', '食堂见', '晚安重庆'][i]); if (/^care/.test(k) && i === 2) tp5().care++;
   },
   async y5c(k) {
     if (k === 'q55' && S.tp && !S.tp.r.some(j => TRIP5[j][0] === 'beach')) k = 'q55b'; const v = v5(k), b = act5(k)[0], [h, t] = k === 'pm60' ? [v.X, PHONE5.pm60[1]] : PHONE5[k], [bd, ft] = fone(h, t), add = chatter(bd), L = a => (a || []).map(s => sub(s, v)), l = L(b.l); for (const s of l) { add(s); await hit(ft, '下一条'); }
